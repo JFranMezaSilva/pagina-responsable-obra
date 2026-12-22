@@ -1,0 +1,27 @@
+---
+import { negocio, whatsappUrl } from '../data/negocio';
+---
+<section class="portada seccion--oscura">
+  <div class="contenedor">
+    <p class="etiqueta">{negocio.titulo} · {negocio.ciudadBase}, {negocio.estado}</p>
+    <h1>{negocio.lema}</h1>
+    <p class="sub">
+      Para constructoras, contratistas y particulares que necesitan un responsable de obra
+      confiable, con cédula profesional y experiencia en campo.
+    </p>
+    <div class="acciones">
+      <a class="boton boton--principal" href={whatsappUrl()} target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      <a class="boton boton--borde" href="#obras">Ver obras</a>
+    </div>
+    <p class="cedula">Cédula profesional: {negocio.cedula}</p>
+  </div>
+</section>
+<style>
+  .portada { padding: clamp(4rem, 12vw, 7.5rem) 0; background:
+    linear-gradient(135deg, rgba(28,42,57,.97), rgba(43,63,85,.92)),
+    repeating-linear-gradient(45deg, #2b3f55 0 2px, transparent 2px 28px); }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 22ch; }
+  .sub { color: #cbd5e1; max-width: 55ch; font-size: 1.15rem; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 1.5rem; }
+  .cedula { color: #94a3b8; font-size: .9rem; margin: 0; }
+</style>

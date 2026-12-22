@@ -1,0 +1,41 @@
+---
+import { negocio, whatsappUrl } from '../data/negocio';
+const llave = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+---
+<section id="contacto" class="seccion seccion--oscura">
+  <div class="contenedor dos">
+    <div>
+      <p class="etiqueta">Contacto</p>
+      <h2>¿Tienes una obra en puerta?</h2>
+      <p class="intro">Escríbeme por WhatsApp para una respuesta rápida, o deja tus datos y te contacto.</p>
+      <a class="boton boton--wa" href={whatsappUrl()} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <ul class="datos">
+        <li><strong>Teléfono:</strong> {negocio.telefonoVisible}</li>
+        <li><strong>Correo:</strong> <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></li>
+        <li><strong>Horario:</strong> {negocio.horario}</li>
+        <li><strong>Zona:</strong> {negocio.zonas.join(', ')}</li>
+      </ul>
+    </div>
+    <form class="tarjeta formulario" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value={llave ?? ''} />
+      <input type="hidden" name="subject" value="Nuevo contacto desde la página web" />
+      <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" />
+      <label>Nombre<input name="nombre" required autocomplete="name" /></label>
+      <label>Empresa (opcional)<input name="empresa" autocomplete="organization" /></label>
+      <label>Teléfono o WhatsApp<input name="telefono" type="tel" required autocomplete="tel" /></label>
+      <label>Tipo de obra y ubicación<textarea name="mensaje" rows="4" required></textarea></label>
+      <button class="boton boton--principal" type="submit">Enviar</button>
+      {!llave && <p class="aviso">Formulario en modo prueba: falta configurar la llave de Web3Forms.</p>}
+    </form>
+  </div>
+</section>
+<style>
+  .dos { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+  .datos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .4rem; color: #e2e8f0; }
+  .datos a { color: var(--ambar); }
+  .formulario { color: var(--texto); display: grid; gap: 1rem; }
+  label { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; }
+  input, textarea { font: inherit; padding: .7rem .8rem; border: 1px solid #d6d3d1; border-radius: 10px; }
+  .oculto { display: none; }
+  .aviso { color: var(--ambar-osc); font-size: .85rem; margin: 0; }
+</style>

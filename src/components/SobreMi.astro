@@ -1,0 +1,25 @@
+---
+import { negocio } from '../data/negocio';
+---
+<section class="seccion">
+  <div class="contenedor dos">
+    <div>
+      <p class="etiqueta">Sobre mí</p>
+      <h2>{negocio.nombre}</h2>
+      <p>{negocio.presentacion}</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Credenciales</h3>
+      <ul>
+        <li>Cédula profesional: {negocio.cedula}</li>
+        {negocio.registros.map((r) => <li>{r}</li>)}
+      </ul>
+      <h3>Zona de trabajo</h3>
+      <p>{negocio.zonas.join(' · ')}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .dos { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+  ul { padding-left: 1.1rem; }
+</style>

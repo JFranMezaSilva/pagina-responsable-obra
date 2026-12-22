@@ -1,0 +1,51 @@
+# Página web: responsable de obra
+
+Sitio estático hecho con [Astro](https://astro.build), pensado para publicarse gratis en Cloudflare Pages.
+
+## Cómo correrlo en tu compu
+
+```bash
+npm install
+npm run dev      # abre http://localhost:4321
+npm run build    # genera la carpeta dist/
+```
+
+## Dónde se edita el contenido
+
+| Qué | Archivo |
+|---|---|
+| Nombre, cédula, WhatsApp, correo, zonas, servicios, testimonios | `src/data/negocio.ts` |
+| Obras (fotos y datos) | `src/data/obras.ts` |
+| Colores y estilos generales | `src/styles/global.css` |
+| Secciones de la página | `src/components/` |
+
+Todo lo marcado como `[PENDIENTE]` hay que llenarlo antes de publicar.
+
+### Agregar una obra con fotos
+
+1. Guarda la foto en `src/assets/obras/` (por ejemplo `casa-las-quintas.jpg`).
+2. En `src/data/obras.ts`, impórtala arriba: `import casaQuintas from '../assets/obras/casa-las-quintas.jpg';`
+3. Agrega una entrada a la lista con `foto: casaQuintas`. Astro la optimiza solo.
+
+## Plugins y herramientas incluidas
+
+- **@astrojs/sitemap:** genera `sitemap-index.xml` para Google.
+- **astro:assets:** optimiza imágenes (tamaños y formato).
+- **Datos estructurados (JSON-LD):** en `src/layouts/Base.astro`, describen el negocio para Google.
+- **robots.txt:** se genera solo con la ruta del sitemap.
+- **Web3Forms:** formulario de contacto sin servidor.
+- **WhatsApp:** botón fijo y botones con mensaje precargado (enlaces `wa.me`).
+
+## Variables de entorno
+
+Copia `.env.example` a `.env` para pruebas locales. En Cloudflare Pages van en *Settings > Variables and Secrets*.
+
+- `SITE_URL`: la dirección final (por ejemplo, con tu dominio).
+- `PUBLIC_WEB3FORMS_KEY`: la llave que te da web3forms.com al registrar el correo donde quieres recibir los mensajes.
+
+## Publicar en Cloudflare Pages
+
+1. En Cloudflare: *Workers & Pages > Create > Pages > Connect to Git* y elige este repositorio.
+2. Framework preset: **Astro**. Build command: `npm run build`. Output directory: `dist`.
+3. Agrega las variables de entorno de arriba y guarda.
+4. Cada vez que se suba un cambio a `main`, la página se vuelve a publicar sola.

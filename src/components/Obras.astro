@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { obras } from '../data/obras';
+---
+<section id="obras" class="seccion" style="background:#f5f5f4">
+  <div class="contenedor">
+    <p class="etiqueta">Obras</p>
+    <h2>Proyectos en los que he participado</h2>
+    <p class="intro">Una muestra de obras donde fui responsable, supervisor o director de obra.</p>
+    <div class="rejilla">
+      {obras.map((o) => (
+        <article class="obra">
+          <Image src={o.foto} alt={`${o.titulo} en ${o.ciudad}`} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 360px" loading="lazy" />
+          <div class="info">
+            <h3>{o.titulo}</h3>
+            <p>{o.tipo} · {o.ciudad} · {o.anio}</p>
+            <p class="rol">{o.rol}</p>
+            {o.descripcion && <p>{o.descripcion}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .obra { background: var(--tarjeta); border-radius: var(--radio); overflow: hidden; border: 1px solid var(--borde); }
+  .obra :global(img) { aspect-ratio: 10 / 7; object-fit: cover; width: 100%; }
+  .info { padding: 1.1rem 1.25rem 1.4rem; }
+  .info p { margin: 0; color: var(--suave); }
+  .rol { font-weight: 700; color: var(--ambar-osc) !important; margin-top: .3rem !important; }
+</style>

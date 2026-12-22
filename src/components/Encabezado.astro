@@ -1,0 +1,24 @@
+---
+import { negocio, whatsappUrl } from '../data/negocio';
+---
+<header class="encabezado">
+  <div class="contenedor fila">
+    <a href="/" class="marca">{negocio.nombre}</a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#obras">Obras</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="boton boton--wa wa" href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+<style>
+  .encabezado { background: var(--azul); color: #fff; position: sticky; top: 0; z-index: 10; }
+  .fila { display: flex; align-items: center; gap: 1.5rem; padding: .8rem 0; }
+  .marca { color: #fff; font-weight: 800; text-decoration: none; margin-right: auto; }
+  nav { display: flex; gap: 1.25rem; }
+  nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+  nav a:hover { color: var(--ambar); }
+  .wa { padding: .55rem 1rem; }
+  @media (max-width: 720px) { nav { display: none; } }
+</style>
