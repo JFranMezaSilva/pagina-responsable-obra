@@ -1,0 +1,10 @@
+{
+  // Configuración para publicar en Cloudflare (Workers con archivos estáticos).
+  // "name" debe coincidir con el nombre del proyecto en Cloudflare.
+  "name": "pagina-responsable-obra",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

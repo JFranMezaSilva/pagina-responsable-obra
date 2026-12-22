@@ -1,6 +1,6 @@
 # Página web: responsable de obra
 
-Sitio estático hecho con [Astro](https://astro.build), pensado para publicarse gratis en Cloudflare Pages.
+Sitio estático hecho con [Astro](https://astro.build), pensado para publicarse gratis en Cloudflare.
 
 ## Cómo correrlo en tu compu
 
@@ -38,14 +38,17 @@ Todo lo marcado como `[PENDIENTE]` hay que llenarlo antes de publicar.
 
 ## Variables de entorno
 
-Copia `.env.example` a `.env` para pruebas locales. En Cloudflare Pages van en *Settings > Variables and Secrets*.
+Copia `.env.example` a `.env` para pruebas locales. En Cloudflare van en *Settings > Build > Variables and secrets*.
 
 - `SITE_URL`: la dirección final (por ejemplo, con tu dominio).
 - `PUBLIC_WEB3FORMS_KEY`: la llave que te da web3forms.com al registrar el correo donde quieres recibir los mensajes.
 
-## Publicar en Cloudflare Pages
+## Publicar en Cloudflare
 
-1. En Cloudflare: *Workers & Pages > Create > Pages > Connect to Git* y elige este repositorio.
-2. Framework preset: **Astro**. Build command: `npm run build`. Output directory: `dist`.
-3. Agrega las variables de entorno de arriba y guarda.
-4. Cada vez que se suba un cambio a `main`, la página se vuelve a publicar sola.
+El proyecto se publica como Worker con archivos estáticos (configurado en `wrangler.jsonc`).
+
+1. En Cloudflare: *Workers & Pages > Create* y conecta este repositorio de GitHub.
+2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+3. El campo `name` de `wrangler.jsonc` debe coincidir con el nombre del proyecto en Cloudflare.
+4. Las variables (`PUBLIC_WEB3FORMS_KEY`, `SITE_URL`) van en *Settings > Build > Variables and secrets*, porque se usan al compilar.
+5. Cada vez que se suba un cambio a `main`, la página se vuelve a publicar sola.
