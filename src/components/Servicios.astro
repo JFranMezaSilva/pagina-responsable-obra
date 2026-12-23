@@ -1,77 +1,82 @@
 ---
-import EtapasObra from './EtapasObra.astro';
+import { Image } from 'astro:assets';
+import antes from '../assets/etapas/antes.jpg';
+import durante from '../assets/etapas/durante.jpg';
+import cierre from '../assets/etapas/cierre.jpg';
 import { servicios, etapas, enlaceContacto } from '../data/negocio';
+const imagenes = { antes, durante, cierre };
 ---
-<section id="servicios" class="seccion">
-  <div class="contenedor">
-    <h2>¿En qué etapa está tu obra?</h2>
-    <p class="intro">Asesoro a constructoras, desarrolladores, contratistas y particulares. Elige tu etapa y te marco los servicios que aplican.</p>
-    <div class="reparto">
-      <div class="visor">
-        <fieldset>
-          <legend class="solo-lector">Etapa de la obra</legend>
-          {etapas.map((e, i) => (
-            <label><input type="radio" name="etapa-obra" value={e.id} data-nombre={e.nombre} checked={i === 0} /><span>{e.nombre}</span></label>
-          ))}
-        </fieldset>
-        <EtapasObra />
-        {etapas.map((e) => {
-          const contacto = enlaceContacto(`Hola, vi su página y me interesa una asesoría. Mi obra está en esta etapa: ${e.nombre.toLowerCase()}.`);
-          return <a class="boton boton--principal" data-etapa={e.id} {...contacto.attrs}>Solicitar asesoría</a>;
-        })}
-      </div>
-      <ul>
-        {servicios.map((s, i) => (
-          <li class:list={[...s.etapas, { central: i === 0 }]}>
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-            <div>
-              <h3>{s.titulo}</h3>
-              <p>{s.texto}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+<section id="servicios">
+  <div class="ancho">
+    <h2>Un ingeniero de tu lado en cada etapa</h2>
+    <p class="intro">Asesoro a constructoras, desarrolladores, contratistas y particulares. Elige en qué etapa está tu obra.</p>
+
+    <fieldset>
+      <legend class="solo-lector">Etapa de la obra</legend>
+      {etapas.map((e, i) => (
+        <label><input type="radio" name="etapa-obra" value={e.id} data-nombre={e.nombre} checked={i === 0} /><span>{e.nombre}</span></label>
+      ))}
+    </fieldset>
+
+    <div class="maqueta">
+      {etapas.map((e) => <Image src={imagenes[e.id]} alt="" data-etapa={e.id} widths={[600, 1000, 1500, 1900]} sizes="(max-width: 900px) 100vw, 1100px" quality={82} loading="lazy" />)}
+    </div>
+
+    <ul>
+      {servicios.map((s) => (
+        <li class:list={s.etapas}>
+          <h3>{s.titulo}</h3>
+          <p>{s.texto}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="accion">
+      {etapas.map((e) => {
+        const contacto = enlaceContacto(`Hola, vi su página y me interesa una asesoría. Mi obra está en esta etapa: ${e.nombre.toLowerCase()}.`);
+        return <a class="boton boton--vino" data-etapa={e.id} {...contacto.attrs}>Solicitar asesoría</a>;
+      })}
     </div>
   </div>
 </section>
 <style>
-  .reparto { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .visor { position: sticky; top: 6rem; display: grid; gap: 1rem; }
+  section { background: var(--piedra); padding-block: var(--aire); }
+  h2 { max-width: 14em; }
+  .intro { margin-top: 1.5rem; }
   .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  fieldset { border: 0; border-bottom: 1px solid #a99a92; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: flex; gap: clamp(1.25rem, 4vw, 3.5rem); }
   label { position: relative; cursor: pointer; }
-  input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  label span { display: grid; place-items: center; height: 100%; min-height: 48px; padding: .4rem .5rem; text-align: center; font-weight: 700; font-size: 1rem; line-height: 1.2;
-    border: 2px solid var(--azul); border-radius: var(--radio); color: var(--azul); transition: background-color .15s; }
-  label:hover span { background: var(--azul-claro); }
-  input:checked + span { background: var(--azul); color: #fff; }
-  input:focus-visible + span { outline: 3px solid var(--naranja); outline-offset: 3px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; grid-template-columns: 24px 1fr; gap: 1rem; padding: 1.15rem 0; border-top: 1px solid var(--linea); }
-  li:first-child { border-top: 0; padding-top: 0; }
-  li svg { fill: none; stroke: var(--naranja-osc); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; margin-top: .1rem; transition: opacity .25s, transform .35s cubic-bezier(.16, 1, .3, 1); }
-  h3 { margin: 0 0 .25rem; transition: color .25s; }
-  .central h3 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); font-stretch: 112%; line-height: 1.15; }
-  li p { margin: 0; color: var(--suave); }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: flex; align-items: end; min-height: 48px; height: 100%; padding-bottom: .8rem; font-family: var(--titulos); font-size: clamp(1.15rem, 2.4vw, 1.9rem); line-height: 1.15; color: var(--suave);
+    box-shadow: inset 0 0 0 var(--vino); transition: box-shadow .35s var(--salida), color .3s; }
+  label:hover span { color: var(--vino); }
+  input:checked + span { color: var(--vino); box-shadow: inset 0 -4px 0 var(--vino); }
+  input:focus-visible + span { outline: 2px solid var(--vino); outline-offset: 4px; }
+  .maqueta { display: grid; justify-items: center; margin-block: 0 1rem; }
+  .maqueta :global(img) { grid-area: 1 / 1; width: min(100%, 1100px); opacity: 0; transition: opacity .9s ease;
+    mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent), linear-gradient(transparent, #000 12% 90%, transparent); mask-composite: intersect; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem clamp(2rem, 4vw, 4rem); }
+  li { transition: opacity .5s; }
+  h3 { color: var(--vino); margin-bottom: .6rem; transition: color .4s; }
+  li p { color: #4b3c3a; transition: color .4s; }
+  .accion { margin-top: 3.5rem; display: grid; justify-items: start; }
+  .accion a { grid-area: 1 / 1; visibility: hidden; }
   /* Estado según la etapa elegida */
-  .visor :global([data-etapa='antes']), .visor :global([data-etapa='durante']), .visor :global([data-etapa='cierre']) { visibility: hidden; }
-  .visor :global(g[data-etapa]) { clip-path: inset(100% 0 0 0); transition: clip-path .6s cubic-bezier(.16, 1, .3, 1), visibility 0s .6s; }
-  .visor a { grid-area: 3 / 1; }
-  .visor:has([value='antes']:checked) :global([data-etapa='antes']),
-  .visor:has([value='durante']:checked) :global([data-etapa='durante']),
-  .visor:has([value='cierre']:checked) :global([data-etapa='cierre']) { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
-  .reparto:has([value='antes']:checked) li:not(.antes) :is(h3, svg),
-  .reparto:has([value='durante']:checked) li:not(.durante) :is(h3, svg),
-  .reparto:has([value='cierre']:checked) li:not(.cierre) :is(h3, svg) { color: #667085; }
-  .reparto:has([value='antes']:checked) li:not(.antes) svg,
-  .reparto:has([value='durante']:checked) li:not(.durante) svg,
-  .reparto:has([value='cierre']:checked) li:not(.cierre) svg { opacity: 0; transform: scale(.5); }
-  @media (max-width: 960px) { .reparto { grid-template-columns: 1fr; gap: 2.5rem; } .visor { position: static; } }
-  @media (max-width: 480px) {
-    fieldset { grid-template-columns: 1fr 1.25fr 1fr; gap: .35rem; }
-    label span { font-size: .9rem; padding-inline: .2rem; }
+  section:has([value='antes']:checked) :global(img[data-etapa='antes']),
+  section:has([value='durante']:checked) :global(img[data-etapa='durante']),
+  section:has([value='cierre']:checked) :global(img[data-etapa='cierre']) { opacity: 1; }
+  section:has([value='antes']:checked) a[data-etapa='antes'],
+  section:has([value='durante']:checked) a[data-etapa='durante'],
+  section:has([value='cierre']:checked) a[data-etapa='cierre'] { visibility: visible; }
+  section:has([value='antes']:checked) li:not(.antes) :is(h3, p),
+  section:has([value='durante']:checked) li:not(.durante) :is(h3, p),
+  section:has([value='cierre']:checked) li:not(.cierre) :is(h3, p) { color: #665753; }
+  @media (max-width: 900px) { ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) {
+    ul { grid-template-columns: 1fr; gap: 2rem; }
+    fieldset { justify-content: space-between; gap: .75rem; }
+    label { width: min-content; }
+    .maqueta { margin-inline: calc(-1 * var(--margen)); }
   }
-  @media (prefers-reduced-motion: reduce) { li svg, h3, .visor :global(g[data-etapa]) { transition: none; } }
 </style>
 <script>
   // Lleva la etapa elegida al formulario de contacto.

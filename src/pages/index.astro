@@ -1,9 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Encabezado from '../components/Encabezado.astro';
 import Portada from '../components/Portada.astro';
 import Servicios from '../components/Servicios.astro';
-import RutaCritica from '../components/RutaCritica.astro';
 import Obras from '../components/Obras.astro';
 import SobreMi from '../components/SobreMi.astro';
 import Testimonios from '../components/Testimonios.astro';
@@ -13,13 +11,11 @@ import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
 import { tieneWhatsApp } from '../data/negocio';
 ---
 <Base>
-  <Encabezado />
   <main>
     <Portada />
-    <Servicios />
-    <RutaCritica />
-    <Obras />
     <SobreMi />
+    <Obras />
+    <Servicios />
     <Testimonios />
     <Contacto />
   </main>

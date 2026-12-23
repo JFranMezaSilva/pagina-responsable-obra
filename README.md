@@ -28,7 +28,7 @@ Mientras `whatsapp` sea el número de relleno, los botones llevan a la sección 
 2. En `src/data/obras.ts`, impórtala arriba: `import casaQuintas from '../assets/obras/casa-las-quintas.jpg';`
 3. En la entrada de esa obra agrega `foto: casaQuintas`. Astro la optimiza solo.
 
-Mientras una obra no tenga `foto`, se muestra el dibujo que indica `ilustracion` (`hospital`, `almacen`, `planta` o `carretera`).
+Mientras una obra no tenga `foto`, se muestra su `maqueta` (en `src/assets/maquetas/`), una imagen ilustrativa.
 
 ## Plugins y herramientas incluidas
 

@@ -19,12 +19,12 @@ export const negocio = {
     'comerciales y de infraestructura, coordinando equipos multidisciplinarios y representando a la empresa ante ' +
     'clientes, dependencias, supervisión externa y proveedores.',
   cedula: '[PENDIENTE: número de cédula profesional]',
-  // Del más reciente al más antiguo.
+  // Del más antiguo al más reciente.
   trayectoria: [
-    { periodo: '2017–2018', titulo: 'Asesor de planeación, programación y ruta crítica', lugar: 'Libramiento de Hermosillo' },
-    { periodo: '2013–2017', titulo: 'Superintendente de obra', lugar: 'Hospital de Alta Especialidad “Dr. Manuel Cárdenas”, ISSSTE' },
-    { periodo: '2011–2012', titulo: 'Maestría en Administración de la Construcción', lugar: 'Instituto Tecnológico de la Construcción' },
     { periodo: '1995–2000', titulo: 'Ingeniería Civil', lugar: 'Universidad Autónoma de Sinaloa' },
+    { periodo: '2011–2012', titulo: 'Maestría en Administración de la Construcción', lugar: 'Instituto Tecnológico de la Construcción' },
+    { periodo: '2013–2017', titulo: 'Superintendente de obra', lugar: 'Hospital de Alta Especialidad “Dr. Manuel Cárdenas”, ISSSTE' },
+    { periodo: '2017–2018', titulo: 'Asesor de planeación, programación y ruta crítica', lugar: 'Libramiento de Hermosillo' },
     // [PENDIENTE: registro de Director Responsable de Obra / perito, colegio de ingenieros]
   ],
   ciudadBase: 'Culiacán',

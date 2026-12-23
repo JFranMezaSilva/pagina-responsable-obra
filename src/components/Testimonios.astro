@@ -2,8 +2,8 @@
 import { testimonios } from '../data/negocio';
 ---
 {testimonios.length > 0 && (
-  <section class="seccion">
-    <div class="contenedor">
+  <section class="testimonios">
+    <div class="ancho">
       <h2>Lo que dicen quienes han trabajado conmigo</h2>
       <div class="rejilla">
         {testimonios.map((t) => (
@@ -17,8 +17,9 @@ import { testimonios } from '../data/negocio';
   </section>
 )}
 <style>
-  .rejilla { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-  figure { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
-  blockquote { margin: 0 0 1rem; font-size: 1.2rem; }
+  .testimonios { padding-block: var(--aire); }
+  .rejilla { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-top: 3rem; }
+  figure { margin: 0; }
+  blockquote { margin: 0 0 1rem; font-family: var(--titulos); font-size: 1.5rem; line-height: 1.4; }
   figcaption { color: var(--suave); font-weight: 600; }
 </style>

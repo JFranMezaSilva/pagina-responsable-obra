@@ -1,7 +1,9 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/public-sans';
+import '@fontsource/marcellus';
+import '@fontsource-variable/hanken-grotesk';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import portada from '../assets/portada/patio-tarde.jpg';
 import { negocio, servicios, tieneWhatsApp } from '../data/negocio';
 
 interface Props { titulo?: string; descripcion?: string; }
@@ -10,6 +12,8 @@ const {
   descripcion = `${negocio.lema} Servicio en toda la República desde ${negocio.ciudadBase}, ${negocio.estado}.`,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Imagen que aparece al compartir el enlace (WhatsApp, Facebook, etc.).
+const compartir = await getImage({ src: portada, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 // Datos estructurados para Google (negocio local de área de servicio).
 const jsonLd = {
@@ -38,11 +42,12 @@ const jsonLd = {
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0f3f94" />
+    <meta name="theme-color" content="#5f1e2b" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(compartir.src, Astro.site)} />
     <meta property="og:locale" content="es_MX" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

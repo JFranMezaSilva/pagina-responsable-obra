@@ -4,8 +4,12 @@ import Encabezado from '../components/Encabezado.astro';
 ---
 <Base titulo="Página no encontrada">
   <Encabezado />
-  <main class="contenedor seccion">
+  <main class="ancho">
     <h1>No encontramos esta página</h1>
-    <p><a href="/">Volver al inicio</a></p>
+    <p><a class="enlace" href="/">Volver al inicio</a></p>
   </main>
 </Base>
+<style>
+  main { padding-block: 5rem 8rem; }
+  h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 1.5rem; }
+</style>

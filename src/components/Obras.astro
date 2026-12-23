@@ -1,30 +1,25 @@
 ---
 import { Image } from 'astro:assets';
-import IlustracionObra from './IlustracionObra.astro';
 import { obras } from '../data/obras';
 import { dato } from '../data/negocio';
+const hayMaquetas = obras.some((o) => !o.foto);
 ---
-<section id="obras" class="seccion obras">
-  <div class="contenedor">
-    <h2>Experiencia que respalda la asesoría</h2>
-    <p class="intro">Obras hospitalarias, industriales y de infraestructura donde fui superintendente, director o asesor.</p>
-    <div class="lista">
+<section id="obras">
+  <div class="ancho">
+    <div class="titulo">
+      <h2>Obras que respaldan la asesoría</h2>
+      {hayMaquetas && <p class="intro">Las imágenes son maquetas digitales que ilustran cada tipo de obra.</p>}
+    </div>
+    <div class="galeria">
       {obras.map((o) => {
-        const ciudad = dato(o.ciudad);
-        const lugarYFecha = [ciudad, dato(o.anio)].filter(Boolean).join(', ');
+        const lugarYFecha = [dato(o.ciudad), dato(o.anio)].filter(Boolean).join(', ');
         return (
           <article>
-            <div class="imagen">
-              {o.foto
-                ? <Image src={o.foto} alt={ciudad ? `${o.titulo} en ${ciudad}` : o.titulo} widths={[400, 800, 1200]} sizes="(max-width: 860px) 100vw, 700px" loading="lazy" />
-                : <IlustracionObra tipo={o.ilustracion} />}
-            </div>
-            <div class="info">
-              <h3>{o.titulo}</h3>
-              <p class="rol">{o.rol}</p>
-              {o.descripcion && <p>{o.descripcion}</p>}
-              <p class="meta">{o.tipo}{lugarYFecha && <><br />{lugarYFecha}</>}</p>
-            </div>
+            <Image src={o.foto ?? o.maqueta} alt={o.foto ? o.titulo : ''} widths={[500, 800, 1200, 1600]} sizes="(max-width: 760px) 100vw, 55vw" quality={82} loading="lazy" />
+            <h3>{o.titulo}</h3>
+            <p class="rol">{o.rol}</p>
+            {o.descripcion && <p>{o.descripcion}</p>}
+            <p class="meta">{o.tipo}{lugarYFecha && <><br />{lugarYFecha}</>}</p>
           </article>
         );
       })}
@@ -32,30 +27,24 @@ import { dato } from '../data/negocio';
   </div>
 </section>
 <style>
-  .obras { background: var(--concreto); }
-  .lista { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4rem 2.5rem; }
-  /* Ritmo: una obra a todo lo ancho, dos compartidas y otra a todo lo ancho. */
-  article { grid-column: span 12; }
-  article:nth-child(4n + 2) { grid-column: span 7; }
-  article:nth-child(4n + 3) { grid-column: span 5; }
-  .imagen { height: 340px; border-radius: var(--radio); overflow: hidden; }
-  .imagen :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .info { padding-top: 1.25rem; }
-  h3 { font-size: 1.4rem; margin-bottom: .5rem; }
-  .info p { margin: 0 0 .5rem; max-width: 60ch; }
-  .rol { font-weight: 700; color: var(--naranja-osc); }
-  .info .meta { color: var(--suave); font-size: 1rem; margin: 0; }
-  @media (min-width: 861px) {
-    article:is(:nth-child(4n + 1), :nth-child(4n)) { display: grid; grid-template-columns: 7fr 5fr; gap: 3rem; align-items: center; }
-    article:is(:nth-child(4n + 1), :nth-child(4n)) .imagen { height: 440px; }
-    article:is(:nth-child(4n + 1), :nth-child(4n)) .info { padding: 0; }
-    article:is(:nth-child(4n + 1), :nth-child(4n)) h3 { font-size: clamp(1.6rem, 2.5vw, 2.1rem); font-stretch: 108%; line-height: 1.15; }
-    article:nth-child(4n) { grid-template-columns: 5fr 7fr; }
-    article:nth-child(4n) .imagen { order: 2; }
-  }
-  @media (max-width: 860px) {
-    .lista { grid-template-columns: 1fr; gap: 2.75rem; }
-    .lista article { grid-column: auto; }
-    .imagen { height: auto; aspect-ratio: 16 / 9; }
+  section { padding-bottom: var(--aire); }
+  .titulo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(3rem, 7vw, 8rem); align-items: end; }
+  .titulo .intro { max-width: 24rem; }
+  .galeria { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(4rem, 8vw, 8rem) clamp(2rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5.5rem); align-items: start; }
+  /* Recorrido en zigzag: grande a la izquierda, chica más abajo a la derecha. */
+  article:nth-child(4n + 2) { margin-top: 11rem; }
+  article:nth-child(4n + 3) { grid-column: 1; margin-right: 16%; }
+  article:nth-child(4n) { margin-left: -16%; margin-top: 7rem; }
+  article :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  h3 { margin: 1.5rem 0 .6rem; max-width: 24em; }
+  article p { max-width: 34rem; }
+  .rol { font-weight: 600; color: var(--vino); margin-bottom: .35rem; }
+  .meta { color: var(--suave); margin-top: .35rem; }
+  @media (max-width: 760px) {
+    .titulo, .galeria { grid-template-columns: 1fr; }
+    .galeria { gap: 3.5rem; }
+    .galeria article { margin: 0; grid-column: auto; }
+    .galeria article :global(img) { width: calc(100% + var(--margen)); max-width: none; }
+    .galeria article:nth-child(even) :global(img) { margin-left: calc(-1 * var(--margen)); }
   }
 </style>
