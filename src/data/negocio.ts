@@ -4,17 +4,21 @@
 // ─────────────────────────────────────────────────────────────
 
 export const negocio = {
-  nombre: 'Ing. [PENDIENTE: nombre completo]',
-  titulo: 'Responsable de obra e ingeniero civil',
+  nombre: 'Ing. Francisco Meza Armenta',
+  titulo: 'Ingeniero civil · Director y responsable de obra',
   // Frase corta que aparece en la portada.
-  lema: 'Supervisión y dirección de obra con respaldo profesional en Sinaloa.',
+  lema: 'Más de 25 años dirigiendo obras con control de costo, tiempo y calidad.',
   // Párrafo "Sobre mí". 2 a 4 oraciones.
   presentacion:
-    '[PENDIENTE: años de experiencia, tipo de obras que ha llevado y qué lo distingue].',
+    'Ingeniero civil por la Universidad Autónoma de Sinaloa (2000) y maestro en Administración de la Construcción. ' +
+    'He sido superintendente, director de construcción y asesor de planeación en obras hospitalarias, industriales, ' +
+    'comerciales y de infraestructura, coordinando equipos multidisciplinarios y representando a la empresa ante ' +
+    'clientes, dependencias, supervisión externa y proveedores.',
   cedula: '[PENDIENTE: número de cédula profesional]',
   registros: [
-    // Ej.: 'Director Responsable de Obra, registro municipal Culiacán No. ___'
-    '[PENDIENTE: registros, colegio de ingenieros, etc.]',
+    'Ingeniero Civil, Universidad Autónoma de Sinaloa (1995–2000)',
+    'Maestría en Administración de la Construcción, Instituto Tecnológico de la Construcción (2011–2012)',
+    // [PENDIENTE: registro de Director Responsable de Obra / perito, colegio de ingenieros]
   ],
   ciudadBase: 'Culiacán',
   estado: 'Sinaloa',
@@ -22,7 +26,7 @@ export const negocio = {
   // Solo dígitos, con lada de país. Ej.: 5216671234567
   whatsapp: '520000000000',
   telefonoVisible: '[PENDIENTE: 667 000 0000]',
-  correo: '[PENDIENTE: correo@ejemplo.com]',
+  correo: 'ing.fcomeza@gmail.com',
   horario: 'Lunes a viernes, 8:00 a 18:00',
   mensajeWhatsApp:
     'Hola, vi su página y me interesa cotizar la responsiva / supervisión de una obra.',
@@ -30,22 +34,22 @@ export const negocio = {
 
 export const servicios = [
   {
-    titulo: 'Responsiva de obra',
-    texto: 'Firma como responsable ante el municipio para licencias de construcción.',
+    titulo: 'Dirección y superintendencia de obra',
+    texto: 'Coordinación de contratistas y equipos en campo, de la planeación a la entrega.',
   },
   {
-    titulo: 'Supervisión y dirección de obra',
-    texto: 'Visitas periódicas, control de calidad y cumplimiento del proyecto.',
+    titulo: 'Control de costo, tiempo y calidad',
+    texto: 'Seguimiento de presupuesto, avance y especificaciones para que la obra cumpla lo pactado.',
   },
   {
-    titulo: 'Bitácora y reportes',
-    texto: 'Registro formal del avance, incidencias y acuerdos de la obra.',
+    titulo: 'Planeación y ruta crítica',
+    texto: 'Programas de obra, secuencia de actividades y control de tiempos.',
   },
   {
-    titulo: 'Trámites y licencias',
-    texto: 'Acompañamiento en permisos, terminación de obra y regularizaciones.',
+    titulo: 'Responsiva y trámites de obra',
+    texto: 'Firma como responsable ante el municipio, bitácora, licencias y terminación de obra.',
   },
-  // [PENDIENTE: ajustar a los servicios reales de tu papá]
+  // [PENDIENTE: confirmar con tu papá que estos son los servicios que ofrece hoy]
 ];
 
 export const testimonios: { texto: string; autor: string; empresa?: string }[] = [

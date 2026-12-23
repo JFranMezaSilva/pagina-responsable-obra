@@ -7,7 +7,7 @@ export type Obra = {
   titulo: string;
   tipo: string; // Casa habitación, local comercial, bodega, etc.
   ciudad: string;
-  anio: number;
+  anio: string;
   rol: string; // Ej.: Responsable de obra, supervisor
   foto: ImageMetadata;
   descripcion?: string;
@@ -15,27 +15,39 @@ export type Obra = {
 
 export const obras: Obra[] = [
   {
-    titulo: '[PENDIENTE] Casa habitación dos niveles',
-    tipo: 'Casa habitación',
-    ciudad: 'Culiacán',
-    anio: 2025,
-    rol: 'Responsable de obra',
+    titulo: 'Ampliación y remodelación del Hospital de Alta Especialidad "Dr. Manuel Cárdenas" ISSSTE',
+    tipo: 'Hospitalaria · Obra pública',
+    ciudad: '[PENDIENTE: confirmar ciudad]',
+    anio: '2013–2017',
+    rol: 'Superintendente de obra',
     foto: placeholder,
+    descripcion:
+      'Imagenología, hospitalización, quirófanos, recuperación y esterilización, con el hospital en funcionamiento.',
   },
   {
-    titulo: '[PENDIENTE] Local comercial',
-    tipo: 'Comercial',
-    ciudad: 'Culiacán',
-    anio: 2024,
-    rol: 'Supervisión de obra',
+    titulo: 'Centro de distribución de carne con calidad de exportación',
+    tipo: 'Industrial · Alimentaria',
+    ciudad: '[PENDIENTE: confirmar ciudad]',
+    anio: '[PENDIENTE: año]',
+    rol: 'Superintendente de obra',
     foto: placeholder,
+    descripcion: 'Nave de 7,000 m².',
   },
   {
-    titulo: '[PENDIENTE] Bodega industrial',
-    tipo: 'Industrial',
-    ciudad: 'Navolato',
-    anio: 2024,
-    rol: 'Dirección de obra',
+    titulo: 'Remodelación del área de producción de un rastro ganadero',
+    tipo: 'Industrial · Alimentaria',
+    ciudad: '[PENDIENTE: confirmar ciudad]',
+    anio: '[PENDIENTE: año]',
+    rol: 'Superintendente de obra',
+    foto: placeholder,
+    descripcion: 'Trabajos realizados con la planta en plena operación.',
+  },
+  {
+    titulo: 'Libramiento de Hermosillo',
+    tipo: 'Infraestructura carretera',
+    ciudad: 'Hermosillo, Sonora',
+    anio: '2017–2018',
+    rol: 'Asesor de planeación, programación y ruta crítica',
     foto: placeholder,
   },
 ];
