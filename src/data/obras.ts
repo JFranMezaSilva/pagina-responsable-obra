@@ -31,7 +31,7 @@ export const obras: Obra[] = [
     anio: '[PENDIENTE: año]',
     rol: 'Superintendente de obra',
     foto: placeholder,
-    descripcion: 'Nave de 7,000 m².',
+    descripcion: 'Superficie de 7,000 m².',
   },
   {
     titulo: 'Remodelación del área de producción de un rastro ganadero',
