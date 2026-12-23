@@ -4,11 +4,11 @@ import { servicios } from '../data/negocio';
 <section id="servicios" class="seccion">
   <div class="contenedor">
     <p class="etiqueta">Servicios</p>
-    <h2>Lo que hago en tu obra</h2>
-    <p class="intro">Respaldo técnico y legal desde la licencia hasta la terminación de obra.</p>
+    <h2>Cómo te puedo ayudar</h2>
+    <p class="intro">La asesoría es el centro de mi trabajo, respaldada por más de 25 años dirigiendo y supervisando obras.</p>
     <div class="rejilla">
-      {servicios.map((s) => (
-        <article class="tarjeta">
+      {servicios.map((s, i) => (
+        <article class:list={['tarjeta', { principal: i === 0 }]}>
           <h3>{s.titulo}</h3>
           <p>{s.texto}</p>
         </article>
@@ -19,4 +19,7 @@ import { servicios } from '../data/negocio';
 <style>
   .tarjeta { border-top: 4px solid var(--ambar); }
   .tarjeta p { color: var(--suave); margin: 0; }
+  .principal { grid-column: 1 / -1; background: var(--azul); color: #fff; border-top-color: var(--ambar); }
+  .principal h3 { font-size: 1.5rem; }
+  .principal p { color: #cbd5e1; font-size: 1.05rem; max-width: 70ch; }
 </style>

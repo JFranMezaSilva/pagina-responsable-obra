@@ -6,8 +6,8 @@ const llave = import.meta.env.PUBLIC_WEB3FORMS_KEY;
   <div class="contenedor dos">
     <div>
       <p class="etiqueta">Contacto</p>
-      <h2>¿Tienes una obra en puerta?</h2>
-      <p class="intro">Escríbeme por WhatsApp para una respuesta rápida, o deja tus datos y te contacto.</p>
+      <h2>¿Necesitas asesoría para tu obra?</h2>
+      <p class="intro">Cuéntame en qué etapa está tu proyecto. Escríbeme por WhatsApp o deja tus datos y te contacto.</p>
       <a class="boton boton--wa" href={whatsappUrl()} target="_blank" rel="noopener">Escribir por WhatsApp</a>
       <ul class="datos">
         <li><strong>Teléfono:</strong> {negocio.telefonoVisible}</li>
@@ -23,7 +23,7 @@ const llave = import.meta.env.PUBLIC_WEB3FORMS_KEY;
       <label>Nombre<input name="nombre" required autocomplete="name" /></label>
       <label>Empresa (opcional)<input name="empresa" autocomplete="organization" /></label>
       <label>Teléfono o WhatsApp<input name="telefono" type="tel" required autocomplete="tel" /></label>
-      <label>Tipo de obra y ubicación<textarea name="mensaje" rows="4" required></textarea></label>
+      <label>¿En qué te puedo ayudar? (tipo de obra, ubicación y etapa)<textarea name="mensaje" rows="4" required></textarea></label>
       <button class="boton boton--principal" type="submit">Enviar</button>
       {!llave && <p class="aviso">Formulario en modo prueba: falta configurar la llave de Web3Forms.</p>}
     </form>

@@ -14,8 +14,8 @@ import { negocio } from '../data/negocio';
         <li>Cédula profesional: {negocio.cedula}</li>
         {negocio.registros.map((r) => <li>{r}</li>)}
       </ul>
-      <h3>Zona de trabajo</h3>
-      <p>{negocio.zonas.join(' · ')}</p>
+      <h3>Cobertura</h3>
+      <p>{negocio.zonas.join(' · ')}, desde {negocio.ciudadBase}, {negocio.estado}.</p>
     </div>
   </div>
 </section>

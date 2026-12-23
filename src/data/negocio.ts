@@ -5,9 +5,9 @@
 
 export const negocio = {
   nombre: 'Ing. Francisco Meza Armenta',
-  titulo: 'Ingeniero civil · Director y responsable de obra',
+  titulo: 'Consultoría y asesoría en construcción',
   // Frase corta que aparece en la portada.
-  lema: 'Más de 25 años dirigiendo obras con control de costo, tiempo y calidad.',
+  lema: 'Consultoría y asesoría en construcción con más de 25 años de experiencia en obra.',
   // Párrafo "Sobre mí". 2 a 4 oraciones.
   presentacion:
     'Ingeniero civil por la Universidad Autónoma de Sinaloa (2000) y maestro en Administración de la Construcción. ' +
@@ -22,34 +22,44 @@ export const negocio = {
   ],
   ciudadBase: 'Culiacán',
   estado: 'Sinaloa',
-  zonas: ['Culiacán', '[PENDIENTE: otros municipios]'],
+  zonas: ['Toda la República Mexicana'],
   // Solo dígitos, con lada de país. Ej.: 5216671234567
   whatsapp: '520000000000',
   telefonoVisible: '[PENDIENTE: 667 000 0000]',
   correo: 'ing.fcomeza@gmail.com',
   horario: 'Lunes a viernes, 8:00 a 18:00',
   mensajeWhatsApp:
-    'Hola, vi su página y me interesa cotizar la responsiva / supervisión de una obra.',
+    'Hola, vi su página y me interesa una asesoría para mi obra.',
 };
 
+// El primero es el servicio principal y se muestra destacado.
 export const servicios = [
   {
-    titulo: 'Dirección y superintendencia de obra',
-    texto: 'Coordinación de contratistas y equipos en campo, de la planeación a la entrega.',
-  },
-  {
-    titulo: 'Control de costo, tiempo y calidad',
-    texto: 'Seguimiento de presupuesto, avance y especificaciones para que la obra cumpla lo pactado.',
+    titulo: 'Consultoría y asesoría en construcción',
+    texto:
+      'Acompañamiento experto para decidir bien antes y durante la obra: viabilidad, presupuesto, ' +
+      'contratación, procesos constructivos y solución de problemas en campo.',
   },
   {
     titulo: 'Planeación y ruta crítica',
     texto: 'Programas de obra, secuencia de actividades y control de tiempos.',
   },
   {
+    titulo: 'Control de costo, tiempo y calidad',
+    texto: 'Seguimiento de presupuesto, avance y especificaciones para que la obra cumpla lo pactado.',
+  },
+  {
+    titulo: 'Dirección y supervisión de obra',
+    texto: 'Coordinación de contratistas y equipos en campo, de la planeación a la entrega.',
+  },
+  {
+    titulo: 'Contacto con mano de obra',
+    texto: 'Te pongo en contacto con contratistas y cuadrillas de confianza según lo que necesita tu obra.',
+  },
+  {
     titulo: 'Responsiva y trámites de obra',
     texto: 'Firma como responsable ante el municipio, bitácora, licencias y terminación de obra.',
   },
-  // [PENDIENTE: confirmar con tu papá que estos son los servicios que ofrece hoy]
 ];
 
 export const testimonios: { texto: string; autor: string; empresa?: string }[] = [
