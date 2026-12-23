@@ -1,22 +1,24 @@
 ---
-import { negocio, whatsappUrl } from '../data/negocio';
+import { negocio, whatsappUrl, tieneWhatsApp, dato } from '../data/negocio';
 const llave = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+const telefono = dato(negocio.telefonoVisible);
 ---
 <section id="contacto" class="seccion seccion--oscura">
   <div class="contenedor dos">
     <div>
-      <p class="etiqueta">Contacto</p>
       <h2>¿Necesitas asesoría para tu obra?</h2>
-      <p class="intro">Cuéntame en qué etapa está tu proyecto. Escríbeme por WhatsApp o deja tus datos y te contacto.</p>
-      <a class="boton boton--wa" href={whatsappUrl()} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <p class="intro">Cuéntame en qué etapa está tu proyecto. {tieneWhatsApp ? 'Escríbeme por WhatsApp' : 'Escríbeme por correo'} o deja tus datos y te contacto.</p>
+      {tieneWhatsApp
+        ? <a class="boton boton--principal" href={whatsappUrl()} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        : <a class="boton boton--principal" href={`mailto:${negocio.correo}`}>Enviar un correo</a>}
       <ul class="datos">
-        <li><strong>Teléfono:</strong> {negocio.telefonoVisible}</li>
-        <li><strong>Correo:</strong> <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></li>
-        <li><strong>Horario:</strong> {negocio.horario}</li>
-        <li><strong>Zona:</strong> {negocio.zonas.join(', ')}</li>
+        {telefono && <li><strong>Teléfono</strong> {telefono}</li>}
+        <li><strong>Correo</strong> <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></li>
+        <li><strong>Horario</strong> {negocio.horario}</li>
+        <li><strong>Zona</strong> {negocio.zonas.join(', ')}</li>
       </ul>
     </div>
-    <form class="tarjeta formulario" action="https://api.web3forms.com/submit" method="POST">
+    <form class="formulario" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value={llave ?? ''} />
       <input type="hidden" name="subject" value="Nuevo contacto desde la página web" />
       <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" />
@@ -30,12 +32,16 @@ const llave = import.meta.env.PUBLIC_WEB3FORMS_KEY;
   </div>
 </section>
 <style>
-  .dos { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
-  .datos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .4rem; color: #e2e8f0; }
-  .datos a { color: var(--ambar); }
-  .formulario { color: var(--texto); display: grid; gap: 1rem; }
-  label { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; }
-  input, textarea { font: inherit; padding: .7rem .8rem; border: 1px solid #d6d3d1; border-radius: 10px; }
+  .dos { display: grid; gap: 2.5rem 5rem; grid-template-columns: 1fr 1fr; align-items: start; }
+  .intro { margin-bottom: 1.75rem; }
+  .datos { list-style: none; padding: 0; margin: 2.5rem 0 0; }
+  .datos li { display: grid; grid-template-columns: 6rem 1fr; padding: .8rem 0; border-top: 1px solid rgb(255 255 255 / .28); overflow-wrap: anywhere; }
+  .datos a { color: #fff; }
+  .formulario { background: var(--blanco); color: var(--texto); border-radius: var(--radio); padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; gap: 1.1rem; }
+  label { display: grid; gap: .4rem; font-weight: 600; font-size: 1rem; }
+  input, textarea { font: inherit; font-weight: 400; color: inherit; background: var(--blanco); width: 100%; min-height: 48px; padding: .65rem .8rem; border: 1px solid #7c8798; border-radius: var(--radio); }
+  textarea { resize: vertical; }
   .oculto { display: none; }
-  .aviso { color: var(--ambar-osc); font-size: .85rem; margin: 0; }
+  .aviso { color: var(--naranja-osc); font-size: .9rem; margin: 0; }
+  @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
 </style>

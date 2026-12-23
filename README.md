@@ -16,16 +16,19 @@ npm run build    # genera la carpeta dist/
 |---|---|
 | Nombre, cédula, WhatsApp, correo, zonas, servicios, testimonios | `src/data/negocio.ts` |
 | Obras (fotos y datos) | `src/data/obras.ts` |
-| Colores y estilos generales | `src/styles/global.css` |
+| Colores, tipografía y estilos generales | `src/styles/global.css` |
 | Secciones de la página | `src/components/` |
 
-Todo lo marcado como `[PENDIENTE]` hay que llenarlo antes de publicar.
+Lo marcado como `[PENDIENTE]` no se muestra en la página; aparece solo en cuanto se llena.
+Mientras `whatsapp` sea el número de relleno, los botones llevan a la sección de contacto.
 
 ### Agregar una obra con fotos
 
 1. Guarda la foto en `src/assets/obras/` (por ejemplo `casa-las-quintas.jpg`).
 2. En `src/data/obras.ts`, impórtala arriba: `import casaQuintas from '../assets/obras/casa-las-quintas.jpg';`
-3. Agrega una entrada a la lista con `foto: casaQuintas`. Astro la optimiza solo.
+3. En la entrada de esa obra agrega `foto: casaQuintas`. Astro la optimiza solo.
+
+Mientras una obra no tenga `foto`, se muestra el dibujo que indica `ilustracion` (`hospital`, `almacen`, `planta` o `carretera`).
 
 ## Plugins y herramientas incluidas
 

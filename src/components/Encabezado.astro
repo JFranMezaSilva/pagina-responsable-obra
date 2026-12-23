@@ -1,24 +1,39 @@
 ---
-import { negocio, whatsappUrl } from '../data/negocio';
+import Marca from './Marca.astro';
+import { negocio, enlaceContacto } from '../data/negocio';
+const contacto = enlaceContacto();
 ---
 <header class="encabezado">
   <div class="contenedor fila">
-    <a href="/" class="marca">{negocio.nombre}</a>
+    <a href="/" class="marca">
+      <Marca />
+      <span>{negocio.nombre}</span>
+    </a>
     <nav aria-label="Principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#obras">Obras</a>
-      <a href="#contacto">Contacto</a>
+      <a href="/#servicios">Servicios</a>
+      <a href="/#obras">Obras</a>
+      <a href="/#sobre-mi">Sobre mí</a>
+      <a href="/#contacto">Contacto</a>
     </nav>
-    <a class="boton boton--wa wa" href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
+    <a class="boton boton--principal accion" {...contacto.attrs}>{contacto.esWhatsApp ? 'WhatsApp' : 'Escríbeme'}</a>
   </div>
 </header>
 <style>
-  .encabezado { background: var(--azul); color: #fff; position: sticky; top: 0; z-index: 10; }
-  .fila { display: flex; align-items: center; gap: 1.5rem; padding: .8rem 0; }
-  .marca { color: #fff; font-weight: 800; text-decoration: none; margin-right: auto; }
-  nav { display: flex; gap: 1.25rem; }
-  nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
-  nav a:hover { color: var(--ambar); }
-  .wa { padding: .55rem 1rem; }
-  @media (max-width: 720px) { nav { display: none; } }
+  .encabezado { background: var(--blanco); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--linea); }
+  .fila { display: flex; align-items: center; gap: .25rem 2rem; padding: .7rem 0; }
+  .marca { display: flex; align-items: center; gap: .75rem; margin-right: auto; color: var(--texto);
+    font-family: var(--titulos); font-weight: 700; font-size: 1.1rem; line-height: 1.15; text-decoration: none; }
+  .marca :global(svg) { flex: none; }
+  nav { display: flex; gap: 1.75rem; }
+  nav a { white-space: nowrap; color: var(--texto); text-decoration: none; font-weight: 600; font-size: 1rem; padding: .6rem 0; }
+  nav a:hover { color: var(--azul); text-decoration: underline; text-decoration-thickness: 2px; }
+  .accion { min-height: 44px; padding: .5rem 1.1rem; font-size: 1rem; }
+  @media (max-width: 860px) {
+    .encabezado { position: static; }
+    .fila { display: grid; grid-template-columns: 1fr auto; padding-bottom: .2rem; }
+    nav { grid-row: 2; grid-column: 1 / -1; gap: clamp(.8rem, 5vw, 2.25rem); }
+    nav a { font-size: .95rem; }
+  }
+  /* En celular el botón ya está en la portada, a la vista. */
+  @media (max-width: 480px) { .accion { display: none; } }
 </style>

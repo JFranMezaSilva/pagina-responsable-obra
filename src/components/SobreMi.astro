@@ -1,25 +1,29 @@
 ---
-import { negocio } from '../data/negocio';
+import { negocio, dato } from '../data/negocio';
+const cedula = dato(negocio.cedula);
 ---
-<section class="seccion">
+<section id="sobre-mi" class="seccion">
   <div class="contenedor dos">
     <div>
-      <p class="etiqueta">Sobre mí</p>
       <h2>{negocio.nombre}</h2>
-      <p>{negocio.presentacion}</p>
+      <p class="presentacion">{negocio.presentacion}</p>
     </div>
-    <div class="tarjeta">
-      <h3>Credenciales</h3>
+    <div>
+      <h3>Formación y credenciales</h3>
       <ul>
-        <li>Cédula profesional: {negocio.cedula}</li>
         {negocio.registros.map((r) => <li>{r}</li>)}
+        {cedula && <li>Cédula profesional: {cedula}</li>}
       </ul>
       <h3>Cobertura</h3>
-      <p>{negocio.zonas.join(' · ')}, desde {negocio.ciudadBase}, {negocio.estado}.</p>
+      <ul><li>{negocio.zonas.join(', ')}, desde {negocio.ciudadBase}, {negocio.estado}</li></ul>
     </div>
   </div>
 </section>
 <style>
-  .dos { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
-  ul { padding-left: 1.1rem; }
+  .dos { display: grid; gap: 2.5rem 5rem; grid-template-columns: 7fr 5fr; align-items: start; }
+  .presentacion { font-size: 1.2rem; margin: 0; max-width: 36em; }
+  ul { list-style: none; padding: 0; margin: 0 0 2.25rem; }
+  li { text-wrap: balance; padding: .9rem 0; border-top: 1px solid var(--linea); }
+  div > ul:last-child { margin-bottom: 0; }
+  @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
 </style>

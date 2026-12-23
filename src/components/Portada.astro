@@ -1,27 +1,46 @@
 ---
-import { negocio, whatsappUrl } from '../data/negocio';
+import EscenaObra from './EscenaObra.astro';
+import { negocio, resumen, enlaceContacto } from '../data/negocio';
+const contacto = enlaceContacto();
 ---
-<section class="portada seccion--oscura">
-  <div class="contenedor">
-    <p class="etiqueta">{negocio.titulo} · Toda la República</p>
+<section class="portada">
+  <div class="escena"><EscenaObra /></div>
+  <div class="contenedor texto">
     <h1>{negocio.lema}</h1>
     <p class="sub">
-      Para constructoras, desarrolladores, contratistas y particulares en toda la República
+      Para constructoras, desarrolladores, contratistas y particulares
       que buscan la opinión de un ingeniero con experiencia real en obra antes de tomar decisiones.
     </p>
     <div class="acciones">
-      <a class="boton boton--principal" href={whatsappUrl()} target="_blank" rel="noopener">Solicitar asesoría</a>
+      <a class="boton boton--principal" {...contacto.attrs}>Solicitar asesoría</a>
       <a class="boton boton--borde" href="#obras">Ver obras</a>
     </div>
-    <p class="cedula">Cédula profesional: {negocio.cedula}</p>
   </div>
 </section>
+<section class="resumen" aria-label="Experiencia en resumen">
+  <dl class="contenedor">
+    {resumen.map((r) => <div><dt>{r.dato}</dt><dd>{r.detalle}</dd></div>)}
+  </dl>
+</section>
 <style>
-  .portada { padding: clamp(4rem, 12vw, 7.5rem) 0; background:
-    linear-gradient(135deg, rgba(28,42,57,.97), rgba(43,63,85,.92)),
-    repeating-linear-gradient(45deg, #2b3f55 0 2px, transparent 2px 28px); }
-  h1 { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 22ch; }
-  .sub { color: #cbd5e1; max-width: 55ch; font-size: 1.15rem; }
-  .acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 1.5rem; }
-  .cedula { color: #94a3b8; font-size: .9rem; margin: 0; }
+  .portada { position: relative; overflow: hidden; color: #fff; background: linear-gradient(#0d3782, #2a66bd); }
+  .texto { position: relative; display: flex; flex-direction: column; justify-content: center;
+    min-height: min(640px, 76vh); padding-block: 4rem; }
+  .texto > * { max-width: min(34.5rem, 48%); }
+  h1 { font-size: clamp(2.05rem, 3.8vw, 3.05rem); line-height: 1.06; margin-bottom: 1.25rem; }
+  .sub { font-size: 1.15rem; margin: 0; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+  .escena { position: absolute; right: 0; bottom: 0; width: 56%; height: 100%; }
+  .resumen { background: var(--azul-osc); color: #fff; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 3rem; margin-block: 0; padding-block: 2.25rem; }
+  dt { font-family: var(--titulos); font-stretch: 112%; font-weight: 750; font-size: clamp(1.4rem, 2.3vw, 1.85rem); line-height: 1.15; }
+  dd { margin: .4rem 0 0; color: var(--azul-claro); font-size: 1rem; }
+  @media (max-width: 1060px) {
+    .portada { display: flex; flex-direction: column-reverse; }
+    .texto { min-height: 0; padding-block: 2.75rem 1rem; }
+    .texto > * { max-width: 36rem; }
+    .escena { position: static; width: min(100%, 600px); height: auto; aspect-ratio: 860 / 720; margin: 0 auto; }
+    dl { gap: 1.25rem 2rem; }
+  }
+  @media (max-width: 620px) { dl { grid-template-columns: 1fr; } }
 </style>

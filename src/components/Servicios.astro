@@ -1,25 +1,41 @@
 ---
-import { servicios } from '../data/negocio';
+import { servicios, enlaceContacto } from '../data/negocio';
+const [principal, ...otros] = servicios;
+const contacto = enlaceContacto();
 ---
 <section id="servicios" class="seccion">
   <div class="contenedor">
-    <p class="etiqueta">Servicios</p>
     <h2>Cómo te puedo ayudar</h2>
     <p class="intro">La asesoría es el centro de mi trabajo, respaldada por más de 25 años dirigiendo y supervisando obras.</p>
-    <div class="rejilla">
-      {servicios.map((s, i) => (
-        <article class:list={['tarjeta', { principal: i === 0 }]}>
-          <h3>{s.titulo}</h3>
-          <p>{s.texto}</p>
-        </article>
-      ))}
+    <div class="reparto">
+      <article class="principal">
+        <h3>{principal.titulo}</h3>
+        <p>{principal.texto}</p>
+        <a class="boton boton--principal" {...contacto.attrs}>Solicitar asesoría</a>
+      </article>
+      <div class="otros">
+        {otros.map((s) => (
+          <article>
+            <h3>{s.titulo}</h3>
+            <p>{s.texto}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>
 <style>
-  .tarjeta { border-top: 4px solid var(--ambar); }
-  .tarjeta p { color: var(--suave); margin: 0; }
-  .principal { grid-column: 1 / -1; background: var(--azul); color: #fff; border-top-color: var(--ambar); }
-  .principal h3 { font-size: 1.5rem; }
-  .principal p { color: #cbd5e1; font-size: 1.05rem; max-width: 70ch; }
+  .reparto { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; }
+  .principal { background: var(--azul); color: #fff; border-radius: var(--radio); padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    display: flex; flex-direction: column; align-items: flex-start; }
+  .principal h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); font-stretch: 112%; line-height: 1.12; }
+  .principal p { font-size: 1.125rem; margin: .5rem 0 2rem; }
+  .principal .boton { margin-top: auto; }
+  .otros { display: grid; }
+  .otros article { display: grid; grid-template-columns: 2fr 3fr; gap: .35rem 1.75rem; padding: 1.4rem 0; border-top: 1px solid var(--linea); }
+  .otros article:last-child { border-bottom: 1px solid var(--linea); }
+  .otros h3 { margin: 0; }
+  .otros p { margin: 0; color: var(--suave); }
+  @media (max-width: 960px) { .reparto { grid-template-columns: 1fr; gap: 2rem; } }
+  @media (max-width: 560px) { .otros article { grid-template-columns: 1fr; } }
 </style>

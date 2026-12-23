@@ -9,6 +9,7 @@ import Testimonios from '../components/Testimonios.astro';
 import Contacto from '../components/Contacto.astro';
 import Pie from '../components/Pie.astro';
 import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import { tieneWhatsApp } from '../data/negocio';
 ---
 <Base>
   <Encabezado />
@@ -21,5 +22,5 @@ import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
     <Contacto />
   </main>
   <Pie />
-  <WhatsAppFlotante />
+  {tieneWhatsApp && <WhatsAppFlotante />}
 </Base>
