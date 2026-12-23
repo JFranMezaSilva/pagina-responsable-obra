@@ -1,7 +1,8 @@
 // Una entrada por obra. Para agregar fotos: guárdalas en src/assets/obras/
 // e impórtalas arriba, así Astro las optimiza (tamaño y formato) solo.
 import type { ImageMetadata } from 'astro';
-import placeholder from '../assets/obra-placeholder.svg';
+
+export type Ilustracion = 'hospital' | 'almacen' | 'planta' | 'carretera';
 
 export type Obra = {
   titulo: string;
@@ -9,7 +10,8 @@ export type Obra = {
   ciudad: string;
   anio: string;
   rol: string; // Ej.: Responsable de obra, supervisor
-  foto: ImageMetadata;
+  ilustracion: Ilustracion; // Dibujo que se muestra mientras no haya foto
+  foto?: ImageMetadata;
   descripcion?: string;
 };
 
@@ -20,7 +22,7 @@ export const obras: Obra[] = [
     ciudad: '[PENDIENTE: confirmar ciudad]',
     anio: '2013–2017',
     rol: 'Superintendente de obra',
-    foto: placeholder,
+    ilustracion: 'hospital',
     descripcion:
       'Imagenología, hospitalización, quirófanos, recuperación y esterilización, con el hospital en funcionamiento.',
   },
@@ -30,7 +32,7 @@ export const obras: Obra[] = [
     ciudad: '[PENDIENTE: confirmar ciudad]',
     anio: '[PENDIENTE: año]',
     rol: 'Superintendente de obra',
-    foto: placeholder,
+    ilustracion: 'almacen',
     descripcion: 'Superficie de 7,000 m².',
   },
   {
@@ -39,7 +41,7 @@ export const obras: Obra[] = [
     ciudad: '[PENDIENTE: confirmar ciudad]',
     anio: '[PENDIENTE: año]',
     rol: 'Superintendente de obra',
-    foto: placeholder,
+    ilustracion: 'planta',
     descripcion: 'Trabajos realizados con la planta en plena operación.',
   },
   {
@@ -48,6 +50,6 @@ export const obras: Obra[] = [
     ciudad: 'Hermosillo, Sonora',
     anio: '2017–2018',
     rol: 'Asesor de planeación, programación y ruta crítica',
-    foto: placeholder,
+    ilustracion: 'carretera',
   },
 ];

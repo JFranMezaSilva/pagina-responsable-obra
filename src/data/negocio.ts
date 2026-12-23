@@ -32,6 +32,13 @@ export const negocio = {
     'Hola, vi su página y me interesa una asesoría para mi obra.',
 };
 
+// Franja de datos debajo de la portada.
+export const resumen = [
+  { dato: 'Más de 25 años', detalle: 'de experiencia en construcción' },
+  { dato: 'Cuatro tipos de obra', detalle: 'Hospitalaria, industrial, comercial e infraestructura' },
+  { dato: 'Todo México', detalle: `Desde ${negocio.ciudadBase}, ${negocio.estado}` },
+];
+
 // El primero es el servicio principal y se muestra destacado.
 export const servicios = [
   {
@@ -69,3 +76,17 @@ export const testimonios: { texto: string; autor: string; empresa?: string }[] =
 
 export const whatsappUrl = (mensaje = negocio.mensajeWhatsApp) =>
   `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+
+// Devuelve el dato, o undefined si sigue marcado como [PENDIENTE], para no mostrarlo en la página.
+export const dato = (valor: string) => (valor.includes('[PENDIENTE') ? undefined : valor);
+
+// El número de relleno (52 seguido de ceros) no cuenta como WhatsApp real.
+export const tieneWhatsApp = !/^520*$/.test(negocio.whatsapp);
+
+// Botones de contacto: abren WhatsApp y, mientras no haya número, llevan a la sección de contacto.
+export const enlaceContacto = () => ({
+  esWhatsApp: tieneWhatsApp,
+  attrs: tieneWhatsApp
+    ? { href: whatsappUrl(), target: '_blank', rel: 'noopener' }
+    : { href: '/#contacto' },
+});
