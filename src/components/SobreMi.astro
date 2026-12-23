@@ -2,28 +2,41 @@
 import { negocio, dato } from '../data/negocio';
 const cedula = dato(negocio.cedula);
 ---
-<section id="sobre-mi" class="seccion">
-  <div class="contenedor dos">
-    <div>
-      <h2>{negocio.nombre}</h2>
-      <p class="presentacion">{negocio.presentacion}</p>
+<section id="sobre-mi">
+  <div class="ancho">
+    <div class="arriba">
+      <h2>Más de 25 años en obra</h2>
+      <div>
+        <p class="presentacion">{negocio.presentacion}</p>
+        {cedula && <p class="cedula">Cédula profesional: {cedula}</p>}
+      </div>
     </div>
-    <div>
-      <h3>Formación y credenciales</h3>
-      <ul>
-        {negocio.registros.map((r) => <li>{r}</li>)}
-        {cedula && <li>Cédula profesional: {cedula}</li>}
-      </ul>
-      <h3>Cobertura</h3>
-      <ul><li>{negocio.zonas.join(', ')}, desde {negocio.ciudadBase}, {negocio.estado}</li></ul>
-    </div>
+    <ol>
+      {negocio.trayectoria.map((t) => (
+        <li>
+          <span>{t.periodo}</span>
+          <h3>{t.titulo}</h3>
+          <p>{t.lugar}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 <style>
-  .dos { display: grid; gap: 2.5rem 5rem; grid-template-columns: 7fr 5fr; align-items: start; }
-  .presentacion { font-size: 1.2rem; margin: 0; max-width: 36em; }
-  ul { list-style: none; padding: 0; margin: 0 0 2.25rem; }
-  li { text-wrap: balance; padding: .9rem 0; border-top: 1px solid var(--linea); }
-  div > ul:last-child { margin-bottom: 0; }
-  @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
+  section { padding-block: var(--aire); }
+  .arriba { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(3rem, 7vw, 8rem); align-items: start; }
+  .presentacion { font-size: 1.25rem; line-height: 1.65; max-width: 38rem; }
+  .cedula { margin-top: 1.25rem; font-weight: 600; }
+  ol { list-style: none; margin: clamp(4rem, 8vw, 7rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; border-top: 1px solid var(--linea); }
+  li { position: relative; padding-top: 1.75rem; }
+  li::before { content: ''; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; background: var(--vino); }
+  li span { font-weight: 600; color: var(--vino); font-variant-numeric: tabular-nums; }
+  li h3 { margin: .6rem 0 .5rem; font-size: 1.4rem; }
+  li p { color: var(--suave); }
+  @media (max-width: 900px) {
+    .arriba { grid-template-columns: 1fr; }
+    ol { grid-template-columns: 1fr; gap: 2.25rem; border-top: 0; border-left: 1px solid var(--linea); }
+    li { padding: 0 0 0 1.75rem; }
+    li::before { top: .55rem; left: -6px; }
+  }
 </style>

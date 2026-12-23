@@ -1,39 +1,26 @@
 ---
-import Marca from './Marca.astro';
-import { negocio, enlaceContacto } from '../data/negocio';
-const contacto = enlaceContacto();
+import { negocio } from '../data/negocio';
+interface Props { sobreMuro?: boolean }
+const { sobreMuro = false } = Astro.props;
 ---
-<header class="encabezado">
-  <div class="contenedor fila">
-    <a href="/" class="marca">
-      <Marca />
-      <span>{negocio.nombre}</span>
-    </a>
-    <nav aria-label="Principal">
-      <a href="/#servicios">Servicios</a>
-      <a href="/#obras">Obras</a>
-      <a href="/#sobre-mi">Sobre mí</a>
-      <a href="/#contacto">Contacto</a>
-    </nav>
-    <a class="boton boton--principal accion" {...contacto.attrs}>{contacto.esWhatsApp ? 'WhatsApp' : 'Escríbeme'}</a>
-  </div>
+<header class:list={['ancho', { sobreMuro }]}>
+  <a href="/" class="nombre">{negocio.nombre}</a>
+  <nav aria-label="Principal">
+    <a href="/#sobre-mi">Sobre mí</a>
+    <a href="/#obras">Obras</a>
+    <a href="/#servicios">Servicios</a>
+    <a href="/#contacto">Contacto</a>
+  </nav>
 </header>
 <style>
-  .encabezado { background: var(--blanco); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--linea); }
-  .fila { display: flex; align-items: center; gap: .25rem 2rem; padding: .7rem 0; }
-  .marca { display: flex; align-items: center; gap: .75rem; margin-right: auto; color: var(--texto);
-    font-family: var(--titulos); font-weight: 700; font-size: 1.1rem; line-height: 1.15; text-decoration: none; }
-  .marca :global(svg) { flex: none; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 3rem; padding-block: 1.75rem; }
+  .sobreMuro { position: absolute; inset-inline: 0; top: 0; z-index: 2; color: #fff; }
+  .nombre { font-family: var(--titulos); font-size: 1.3rem; line-height: 1.2; text-decoration: none; padding-block: .6rem; }
   nav { display: flex; gap: 1.75rem; }
-  nav a { white-space: nowrap; color: var(--texto); text-decoration: none; font-weight: 600; font-size: 1rem; padding: .6rem 0; }
-  nav a:hover { color: var(--azul); text-decoration: underline; text-decoration-thickness: 2px; }
-  .accion { min-height: 44px; padding: .5rem 1.1rem; font-size: 1rem; }
-  @media (max-width: 860px) {
-    .encabezado { position: static; }
-    .fila { display: grid; grid-template-columns: 1fr auto; padding-bottom: .2rem; }
-    nav { grid-row: 2; grid-column: 1 / -1; gap: clamp(.8rem, 5vw, 2.25rem); }
-    nav a { font-size: .95rem; }
-  }
-  /* En celular el botón ya está en la portada, a la vista. */
-  @media (max-width: 480px) { .accion { display: none; } }
+  nav a { font-weight: 500; font-size: 1rem; text-decoration: none; padding-block: .7rem; white-space: nowrap; }
+  nav a:hover { text-decoration: underline; }
+  /* En la portada, nombre y menú se quedan sobre el muro para que se lean bien. */
+  @media (min-width: 901px) { .sobreMuro { justify-content: flex-start; gap: .25rem 2.5rem; padding-right: 38%; } }
+  @media (max-width: 900px) { header { padding-block: 1rem; } nav { gap: 1.5rem; } }
+  @media (max-width: 420px) { nav { width: 100%; justify-content: space-between; gap: .75rem; } }
 </style>

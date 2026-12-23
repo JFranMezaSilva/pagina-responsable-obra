@@ -1,54 +1,49 @@
-/* Azul de plano, concreto y naranja de seguridad. */
+/* Muros y luz: vino de aplanado, blanco cal, piedra y un toque de ocre. */
 :root {
-  --azul: #0f3f94;
-  --azul-osc: #0a2350;
-  --azul-claro: #dce8f8;
-  --naranja: #ff7a2e;
-  --naranja-claro: #ff9554;
-  --naranja-osc: #b8430a;
-  --texto: #101c33;
-  --suave: #4a5568;
-  --concreto: #f1f2f0;
-  --blanco: #ffffff;
-  --linea: #cfd4dc;
-  --radio: 6px;
-  --ancho: 1200px;
-  --titulos: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
-  font-family: 'Public Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --vino: #5f1e2b;
+  --vino-osc: #3b1019;
+  --cal: #f8f6f4;
+  --piedra: #ddd5ce;
+  --ocre: #d9a055;
+  --tinta: #24171a;
+  --suave: #63524f;
+  --rosa: #ead6d3;
+  --linea: #cbbfb8;
+  --titulos: 'Marcellus', 'Optima', 'Palatino Linotype', serif;
+  --margen: clamp(1.25rem, 5vw, 5.5rem);
+  --aire: clamp(5rem, 11vw, 10rem);
+  --salida: cubic-bezier(.16, 1, .3, 1);
+  font-family: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 1.0625rem;
-  color: var(--texto);
-  background: var(--blanco);
-  line-height: 1.6;
+  line-height: 1.65;
+  color: var(--tinta);
+  background: var(--cal);
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-body { margin: 0; }
-img, svg { max-width: 100%; display: block; }
-img { height: auto; }
-a { color: var(--azul); text-underline-offset: .2em; }
-h1, h2, h3 { font-family: var(--titulos); line-height: 1.12; margin: 0 0 .5em; text-wrap: balance; }
-h1, h2 { font-stretch: 112%; font-weight: 750; letter-spacing: -.015em; }
-h2 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); }
-h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
-p { text-wrap: pretty; }
-.contenedor { width: min(100% - 2.5rem, var(--ancho)); margin-inline: auto; }
-.seccion { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
-.seccion--oscura { background: var(--azul); color: #fff; }
-.intro { color: var(--suave); max-width: 58ch; margin: 0 0 2.5rem; font-size: 1.125rem; }
-.seccion--oscura .intro { color: var(--azul-claro); }
+body { margin: 0; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 400; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 5vw, 4.25rem); line-height: 1.08; letter-spacing: -.01em; }
+h3 { font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.2; }
+p { margin: 0; text-wrap: pretty; }
+.ancho { width: min(100% - 2 * var(--margen), 1400px); margin-inline: auto; }
+.intro { font-size: 1.2rem; line-height: 1.6; color: var(--suave); max-width: 36rem; }
 .boton {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  min-height: 48px; padding: .7rem 1.5rem; border-radius: var(--radio);
-  font: inherit; font-weight: 700; line-height: 1.2; text-decoration: none;
-  border: 2px solid transparent; cursor: pointer; transition: background-color .15s;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: .8rem 1.9rem;
+  font: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: background-color .3s, color .3s;
 }
-.boton--principal { background: var(--naranja); color: var(--azul-osc); }
-.boton--principal:hover { background: var(--naranja-claro); }
-.boton--borde { border-color: currentColor; color: inherit; background: transparent; }
-.boton--borde:hover { background: rgb(255 255 255 / .14); }
-:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+.boton--claro { background: var(--cal); color: var(--vino); }
+.boton--claro:hover { background: var(--ocre); color: var(--vino-osc); }
+.boton--vino { background: var(--vino); color: var(--cal); }
+.boton--vino:hover { background: var(--vino-osc); }
+.enlace { display: inline-flex; align-items: center; min-height: 54px; font-weight: 600; }
+.enlace:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--ocre); color: var(--vino-osc); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  .boton { transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

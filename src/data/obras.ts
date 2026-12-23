@@ -1,8 +1,10 @@
 // Una entrada por obra. Para agregar fotos: guárdalas en src/assets/obras/
 // e impórtalas arriba, así Astro las optimiza (tamaño y formato) solo.
 import type { ImageMetadata } from 'astro';
-
-export type Ilustracion = 'hospital' | 'almacen' | 'planta' | 'carretera';
+import hospital from '../assets/maquetas/hospital.jpg';
+import almacen from '../assets/maquetas/almacen.jpg';
+import planta from '../assets/maquetas/planta.jpg';
+import carretera from '../assets/maquetas/carretera.jpg';
 
 export type Obra = {
   titulo: string;
@@ -10,19 +12,19 @@ export type Obra = {
   ciudad: string;
   anio: string;
   rol: string; // Ej.: Responsable de obra, supervisor
-  ilustracion: Ilustracion; // Dibujo que se muestra mientras no haya foto
+  maqueta: ImageMetadata; // Imagen ilustrativa que se muestra mientras no haya foto
   foto?: ImageMetadata;
   descripcion?: string;
 };
 
 export const obras: Obra[] = [
   {
-    titulo: 'Ampliación y remodelación del Hospital de Alta Especialidad "Dr. Manuel Cárdenas" ISSSTE',
+    titulo: 'Ampliación y remodelación del Hospital de Alta Especialidad “Dr. Manuel Cárdenas” ISSSTE',
     tipo: 'Hospitalaria · Obra pública',
     ciudad: '[PENDIENTE: confirmar ciudad]',
     anio: '2013–2017',
     rol: 'Superintendente de obra',
-    ilustracion: 'hospital',
+    maqueta: hospital,
     descripcion:
       'Imagenología, hospitalización, quirófanos, recuperación y esterilización, con el hospital en funcionamiento.',
   },
@@ -32,7 +34,7 @@ export const obras: Obra[] = [
     ciudad: '[PENDIENTE: confirmar ciudad]',
     anio: '[PENDIENTE: año]',
     rol: 'Superintendente de obra',
-    ilustracion: 'almacen',
+    maqueta: almacen,
     descripcion: 'Superficie de 7,000 m².',
   },
   {
@@ -41,7 +43,7 @@ export const obras: Obra[] = [
     ciudad: '[PENDIENTE: confirmar ciudad]',
     anio: '[PENDIENTE: año]',
     rol: 'Superintendente de obra',
-    ilustracion: 'planta',
+    maqueta: planta,
     descripcion: 'Trabajos realizados con la planta en plena operación.',
   },
   {
@@ -50,6 +52,6 @@ export const obras: Obra[] = [
     ciudad: 'Hermosillo, Sonora',
     anio: '2017–2018',
     rol: 'Asesor de planeación, programación y ruta crítica',
-    ilustracion: 'carretera',
+    maqueta: carretera,
   },
 ];

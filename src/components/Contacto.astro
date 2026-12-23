@@ -1,22 +1,22 @@
 ---
-import { negocio, whatsappUrl, tieneWhatsApp, dato } from '../data/negocio';
+import { negocio, etapas, whatsappUrl, tieneWhatsApp, dato } from '../data/negocio';
 const llave = import.meta.env.PUBLIC_WEB3FORMS_KEY;
 const telefono = dato(negocio.telefonoVisible);
 ---
-<section id="contacto" class="seccion seccion--oscura">
-  <div class="contenedor dos">
+<section id="contacto">
+  <div class="ancho dos">
     <div>
-      <h2>¿Necesitas asesoría para tu obra?</h2>
-      <p class="intro">Cuéntame en qué etapa está tu proyecto. {tieneWhatsApp ? 'Escríbeme por WhatsApp' : 'Escríbeme por correo'} o deja tus datos y te contacto.</p>
+      <h2>Platícame de tu obra</h2>
+      <p class="invitacion">{tieneWhatsApp ? 'Escríbeme por WhatsApp' : 'Escríbeme por correo'} o deja tus datos y te contacto.</p>
       {tieneWhatsApp
-        ? <a class="boton boton--principal" href={whatsappUrl()} target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        : <a class="boton boton--principal" href={`mailto:${negocio.correo}`}>Enviar un correo</a>}
-      <ul class="datos">
-        {telefono && <li><strong>Teléfono</strong> {telefono}</li>}
-        <li><strong>Correo</strong> <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></li>
-        <li><strong>Horario</strong> {negocio.horario}</li>
-        <li><strong>Zona</strong> {negocio.zonas.join(', ')}</li>
-      </ul>
+        ? <a class="boton boton--claro" href={whatsappUrl()} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        : <a class="boton boton--claro" href={`mailto:${negocio.correo}`}>Enviar un correo</a>}
+      <dl>
+        {telefono && <div><dt>Teléfono</dt><dd>{telefono}</dd></div>}
+        <div><dt>Correo</dt><dd><a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></dd></div>
+        <div><dt>Horario</dt><dd>{negocio.horario}</dd></div>
+        <div><dt>Cobertura</dt><dd>{negocio.zonas.join(', ')}</dd></div>
+      </dl>
     </div>
     <form class="formulario" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value={llave ?? ''} />
@@ -25,23 +25,58 @@ const telefono = dato(negocio.telefonoVisible);
       <label>Nombre<input name="nombre" required autocomplete="name" /></label>
       <label>Empresa (opcional)<input name="empresa" autocomplete="organization" /></label>
       <label>Teléfono o WhatsApp<input name="telefono" type="tel" required autocomplete="tel" /></label>
-      <label>¿En qué te puedo ayudar? (tipo de obra, ubicación y etapa)<textarea name="mensaje" rows="4" required></textarea></label>
-      <button class="boton boton--principal" type="submit">Enviar</button>
+      <label>Etapa de la obra
+        <select id="campo-etapa" name="etapa">
+          {etapas.map((e) => <option>{e.nombre}</option>)}
+        </select>
+      </label>
+      <label>¿En qué te puedo ayudar? (tipo de obra y ubicación)<textarea name="mensaje" rows="4" required></textarea></label>
+      <button class="boton boton--claro" type="submit">Enviar mensaje</button>
+      <p class="estado" role="status" data-correo={negocio.correo}></p>
       {!llave && <p class="aviso">Formulario en modo prueba: falta configurar la llave de Web3Forms.</p>}
     </form>
   </div>
 </section>
 <style>
-  .dos { display: grid; gap: 2.5rem 5rem; grid-template-columns: 1fr 1fr; align-items: start; }
-  .intro { margin-bottom: 1.75rem; }
-  .datos { list-style: none; padding: 0; margin: 2.5rem 0 0; }
-  .datos li { display: grid; grid-template-columns: 6rem 1fr; padding: .8rem 0; border-top: 1px solid rgb(255 255 255 / .28); overflow-wrap: anywhere; }
-  .datos a { color: #fff; }
-  .formulario { background: var(--blanco); color: var(--texto); border-radius: var(--radio); padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; gap: 1.1rem; }
-  label { display: grid; gap: .4rem; font-weight: 600; font-size: 1rem; }
-  input, textarea { font: inherit; font-weight: 400; color: inherit; background: var(--blanco); width: 100%; min-height: 48px; padding: .65rem .8rem; border: 1px solid #7c8798; border-radius: var(--radio); }
+  section { background: var(--vino); color: #fff; padding-block: var(--aire); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem clamp(3rem, 9vw, 10rem); align-items: start; }
+  .invitacion { font-size: 1.2rem; color: var(--rosa); margin: 1.5rem 0 2.25rem; max-width: 26rem; }
+  dl { margin: 3.5rem 0 0; display: grid; gap: 1.25rem; }
+  dt { color: var(--rosa); font-size: 1rem; }
+  dd { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+  .formulario { display: grid; gap: 1.75rem; }
+  label { display: grid; gap: .25rem; color: var(--rosa); font-size: 1rem; }
+  input, textarea, select { font: inherit; font-size: 1.15rem; color: #fff; background: transparent; width: 100%; min-height: 48px; padding: .5rem 0; border: 0; border-bottom: 1px solid #c39a9b; border-radius: 0; caret-color: var(--ocre); transition: border-color .3s; }
+  input:hover, textarea:hover, select:hover { border-color: #fff; }
+  :is(input, textarea, select):focus-visible { outline: 0; border-color: var(--ocre); box-shadow: 0 1px 0 var(--ocre); }
+  option { color: var(--tinta); }
   textarea { resize: vertical; }
+  button { justify-self: start; }
+  button:disabled { opacity: .7; cursor: progress; }
+  .estado { font-weight: 600; }
+  .estado:empty { display: none; }
   .oculto { display: none; }
-  .aviso { color: var(--naranja-osc); font-size: .9rem; margin: 0; }
+  .aviso { color: var(--rosa); font-size: .95rem; }
   @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
 </style>
+<script>
+  // Envía sin salir de la página. Sin JavaScript, el formulario se envía de la forma normal.
+  const form = document.querySelector<HTMLFormElement>('.formulario')!;
+  const estado = form.querySelector<HTMLElement>('.estado')!;
+  const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    boton.disabled = true;
+    estado.textContent = 'Enviando…';
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(String(r.status));
+      form.reset();
+      estado.textContent = 'Mensaje enviado. Gracias por escribir.';
+    } catch {
+      estado.textContent = `No se pudo enviar. Tus datos siguen aquí: inténtalo de nuevo o escribe a ${estado.dataset.correo}.`;
+    } finally {
+      boton.disabled = false;
+    }
+  });
+</script>

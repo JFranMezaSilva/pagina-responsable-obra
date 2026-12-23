@@ -1,41 +1,87 @@
 ---
-import { servicios, enlaceContacto } from '../data/negocio';
-const [principal, ...otros] = servicios;
-const contacto = enlaceContacto();
+import { Image } from 'astro:assets';
+import antes from '../assets/etapas/antes.jpg';
+import durante from '../assets/etapas/durante.jpg';
+import cierre from '../assets/etapas/cierre.jpg';
+import { servicios, etapas, enlaceContacto } from '../data/negocio';
+const imagenes = { antes, durante, cierre };
 ---
-<section id="servicios" class="seccion">
-  <div class="contenedor">
-    <h2>Cómo te puedo ayudar</h2>
-    <p class="intro">La asesoría es el centro de mi trabajo, respaldada por más de 25 años dirigiendo y supervisando obras.</p>
-    <div class="reparto">
-      <article class="principal">
-        <h3>{principal.titulo}</h3>
-        <p>{principal.texto}</p>
-        <a class="boton boton--principal" {...contacto.attrs}>Solicitar asesoría</a>
-      </article>
-      <div class="otros">
-        {otros.map((s) => (
-          <article>
-            <h3>{s.titulo}</h3>
-            <p>{s.texto}</p>
-          </article>
-        ))}
-      </div>
+<section id="servicios">
+  <div class="ancho">
+    <h2>Un ingeniero de tu lado en cada etapa</h2>
+    <p class="intro">Asesoro a constructoras, desarrolladores, contratistas y particulares. Elige en qué etapa está tu obra.</p>
+
+    <fieldset>
+      <legend class="solo-lector">Etapa de la obra</legend>
+      {etapas.map((e, i) => (
+        <label><input type="radio" name="etapa-obra" value={e.id} data-nombre={e.nombre} checked={i === 0} /><span>{e.nombre}</span></label>
+      ))}
+    </fieldset>
+
+    <div class="maqueta">
+      {etapas.map((e) => <Image src={imagenes[e.id]} alt="" data-etapa={e.id} widths={[600, 1000, 1500, 1900]} sizes="(max-width: 900px) 100vw, 1100px" quality={82} loading="lazy" />)}
+    </div>
+
+    <ul>
+      {servicios.map((s) => (
+        <li class:list={s.etapas}>
+          <h3>{s.titulo}</h3>
+          <p>{s.texto}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="accion">
+      {etapas.map((e) => {
+        const contacto = enlaceContacto(`Hola, vi su página y me interesa una asesoría. Mi obra está en esta etapa: ${e.nombre.toLowerCase()}.`);
+        return <a class="boton boton--vino" data-etapa={e.id} {...contacto.attrs}>Solicitar asesoría</a>;
+      })}
     </div>
   </div>
 </section>
 <style>
-  .reparto { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; }
-  .principal { background: var(--azul); color: #fff; border-radius: var(--radio); padding: clamp(1.75rem, 3.5vw, 2.75rem);
-    display: flex; flex-direction: column; align-items: flex-start; }
-  .principal h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); font-stretch: 112%; line-height: 1.12; }
-  .principal p { font-size: 1.125rem; margin: .5rem 0 2rem; }
-  .principal .boton { margin-top: auto; }
-  .otros { display: grid; }
-  .otros article { display: grid; grid-template-columns: 2fr 3fr; gap: .35rem 1.75rem; padding: 1.4rem 0; border-top: 1px solid var(--linea); }
-  .otros article:last-child { border-bottom: 1px solid var(--linea); }
-  .otros h3 { margin: 0; }
-  .otros p { margin: 0; color: var(--suave); }
-  @media (max-width: 960px) { .reparto { grid-template-columns: 1fr; gap: 2rem; } }
-  @media (max-width: 560px) { .otros article { grid-template-columns: 1fr; } }
+  section { background: var(--piedra); padding-block: var(--aire); }
+  h2 { max-width: 14em; }
+  .intro { margin-top: 1.5rem; }
+  .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  fieldset { border: 0; border-bottom: 1px solid #a99a92; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: flex; gap: clamp(1.25rem, 4vw, 3.5rem); }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: flex; align-items: end; min-height: 48px; height: 100%; padding-bottom: .8rem; font-family: var(--titulos); font-size: clamp(1.15rem, 2.4vw, 1.9rem); line-height: 1.15; color: var(--suave);
+    box-shadow: inset 0 0 0 var(--vino); transition: box-shadow .35s var(--salida), color .3s; }
+  label:hover span { color: var(--vino); }
+  input:checked + span { color: var(--vino); box-shadow: inset 0 -4px 0 var(--vino); }
+  input:focus-visible + span { outline: 2px solid var(--vino); outline-offset: 4px; }
+  .maqueta { display: grid; justify-items: center; margin-block: 0 1rem; }
+  .maqueta :global(img) { grid-area: 1 / 1; width: min(100%, 1100px); opacity: 0; transition: opacity .9s ease;
+    mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent), linear-gradient(transparent, #000 12% 90%, transparent); mask-composite: intersect; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem clamp(2rem, 4vw, 4rem); }
+  li { transition: opacity .5s; }
+  h3 { color: var(--vino); margin-bottom: .6rem; transition: color .4s; }
+  li p { color: #4b3c3a; transition: color .4s; }
+  .accion { margin-top: 3.5rem; display: grid; justify-items: start; }
+  .accion a { grid-area: 1 / 1; visibility: hidden; }
+  /* Estado según la etapa elegida */
+  section:has([value='antes']:checked) :global(img[data-etapa='antes']),
+  section:has([value='durante']:checked) :global(img[data-etapa='durante']),
+  section:has([value='cierre']:checked) :global(img[data-etapa='cierre']) { opacity: 1; }
+  section:has([value='antes']:checked) a[data-etapa='antes'],
+  section:has([value='durante']:checked) a[data-etapa='durante'],
+  section:has([value='cierre']:checked) a[data-etapa='cierre'] { visibility: visible; }
+  section:has([value='antes']:checked) li:not(.antes) :is(h3, p),
+  section:has([value='durante']:checked) li:not(.durante) :is(h3, p),
+  section:has([value='cierre']:checked) li:not(.cierre) :is(h3, p) { color: #665753; }
+  @media (max-width: 900px) { ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) {
+    ul { grid-template-columns: 1fr; gap: 2rem; }
+    fieldset { justify-content: space-between; gap: .75rem; }
+    label { width: min-content; }
+    .maqueta { margin-inline: calc(-1 * var(--margen)); }
+  }
 </style>
+<script>
+  // Lleva la etapa elegida al formulario de contacto.
+  const campo = document.querySelector<HTMLSelectElement>('#campo-etapa');
+  document.querySelectorAll<HTMLInputElement>('input[name="etapa-obra"]').forEach((radio) =>
+    radio.addEventListener('change', () => { if (campo) campo.value = radio.dataset.nombre ?? ''; }),
+  );
+</script>
