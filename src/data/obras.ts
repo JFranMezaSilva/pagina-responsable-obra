@@ -17,7 +17,7 @@ export type Obra = {
 
 export const obras: Obra[] = [
   {
-    titulo: 'Ampliación y remodelación del Hospital de Alta Especialidad "Dr. Manuel Cárdenas" ISSSTE',
+    titulo: 'Ampliación y remodelación del Hospital de Alta Especialidad “Dr. Manuel Cárdenas” ISSSTE',
     tipo: 'Hospitalaria · Obra pública',
     ciudad: '[PENDIENTE: confirmar ciudad]',
     anio: '2013–2017',

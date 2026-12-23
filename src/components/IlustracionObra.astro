@@ -5,7 +5,7 @@ interface Props { tipo: Ilustracion }
 const { tipo } = Astro.props;
 const r = (n: number) => Array.from({ length: n }, (_, i) => i);
 ---
-<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<svg viewBox={tipo === 'planta' ? '90 0 668 450' : '0 0 800 450'} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   {tipo === 'hospital' && (
     <g>
       <path fill="#a9cbf3" d="M0 0h800v450H0z" />

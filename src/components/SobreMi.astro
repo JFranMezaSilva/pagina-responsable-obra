@@ -7,23 +7,28 @@ const cedula = dato(negocio.cedula);
     <div>
       <h2>{negocio.nombre}</h2>
       <p class="presentacion">{negocio.presentacion}</p>
+      {cedula && <p class="cedula">Cédula profesional: {cedula}</p>}
     </div>
-    <div>
-      <h3>Formación y credenciales</h3>
-      <ul>
-        {negocio.registros.map((r) => <li>{r}</li>)}
-        {cedula && <li>Cédula profesional: {cedula}</li>}
-      </ul>
-      <h3>Cobertura</h3>
-      <ul><li>{negocio.zonas.join(', ')}, desde {negocio.ciudadBase}, {negocio.estado}</li></ul>
-    </div>
+    <ol>
+      {negocio.trayectoria.map((t) => (
+        <li>
+          <span class="periodo">{t.periodo}</span>
+          <div><h3>{t.titulo}</h3><p>{t.lugar}</p></div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 <style>
-  .dos { display: grid; gap: 2.5rem 5rem; grid-template-columns: 7fr 5fr; align-items: start; }
-  .presentacion { font-size: 1.2rem; margin: 0; max-width: 36em; }
-  ul { list-style: none; padding: 0; margin: 0 0 2.25rem; }
-  li { text-wrap: balance; padding: .9rem 0; border-top: 1px solid var(--linea); }
-  div > ul:last-child { margin-bottom: 0; }
+  .dos { display: grid; gap: 2.5rem 5rem; grid-template-columns: 1fr 1fr; align-items: start; }
+  .presentacion { font-size: 1.2rem; margin: 0; max-width: 34em; }
+  .cedula { margin: 1.25rem 0 0; font-weight: 600; }
+  ol { list-style: none; padding: 0; margin: 0; }
+  li { display: grid; grid-template-columns: 9.5rem 1fr; gap: .25rem 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--linea); }
+  li:first-child { border-top: 0; padding-top: .35rem; }
+  .periodo { font-family: var(--titulos); font-weight: 700; font-size: 1.25rem; line-height: 1.25; color: var(--azul); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  h3 { margin: 0 0 .2rem; }
+  li p { margin: 0; color: var(--suave); }
   @media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { li { grid-template-columns: 1fr; } }
 </style>

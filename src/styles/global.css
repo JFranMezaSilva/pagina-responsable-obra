@@ -29,7 +29,7 @@ img { height: auto; }
 a { color: var(--azul); text-underline-offset: .2em; }
 h1, h2, h3 { font-family: var(--titulos); line-height: 1.12; margin: 0 0 .5em; text-wrap: balance; }
 h1, h2 { font-stretch: 112%; font-weight: 750; letter-spacing: -.015em; }
-h2 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); }
+h2 { font-size: clamp(1.9rem, 4vw, 3.1rem); }
 h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
 p { text-wrap: pretty; }
 .contenedor { width: min(100% - 2.5rem, var(--ancho)); margin-inline: auto; }
@@ -47,6 +47,7 @@ p { text-wrap: pretty; }
 .boton--principal:hover { background: var(--naranja-claro); }
 .boton--borde { border-color: currentColor; color: inherit; background: transparent; }
 .boton--borde:hover { background: rgb(255 255 255 / .14); }
+::selection { background: var(--naranja); color: var(--azul-osc); }
 :focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

@@ -14,7 +14,7 @@ npm run build    # genera la carpeta dist/
 
 | Qué | Archivo |
 |---|---|
-| Nombre, cédula, WhatsApp, correo, zonas, servicios, testimonios | `src/data/negocio.ts` |
+| Nombre, cédula, WhatsApp, correo, zonas, servicios, etapas, trayectoria, testimonios | `src/data/negocio.ts` |
 | Obras (fotos y datos) | `src/data/obras.ts` |
 | Colores, tipografía y estilos generales | `src/styles/global.css` |
 | Secciones de la página | `src/components/` |

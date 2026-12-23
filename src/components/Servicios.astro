@@ -1,41 +1,82 @@
 ---
-import { servicios, enlaceContacto } from '../data/negocio';
-const [principal, ...otros] = servicios;
-const contacto = enlaceContacto();
+import EtapasObra from './EtapasObra.astro';
+import { servicios, etapas, enlaceContacto } from '../data/negocio';
 ---
 <section id="servicios" class="seccion">
   <div class="contenedor">
-    <h2>Cómo te puedo ayudar</h2>
-    <p class="intro">La asesoría es el centro de mi trabajo, respaldada por más de 25 años dirigiendo y supervisando obras.</p>
+    <h2>¿En qué etapa está tu obra?</h2>
+    <p class="intro">Asesoro a constructoras, desarrolladores, contratistas y particulares. Elige tu etapa y te marco los servicios que aplican.</p>
     <div class="reparto">
-      <article class="principal">
-        <h3>{principal.titulo}</h3>
-        <p>{principal.texto}</p>
-        <a class="boton boton--principal" {...contacto.attrs}>Solicitar asesoría</a>
-      </article>
-      <div class="otros">
-        {otros.map((s) => (
-          <article>
-            <h3>{s.titulo}</h3>
-            <p>{s.texto}</p>
-          </article>
-        ))}
+      <div class="visor">
+        <fieldset>
+          <legend class="solo-lector">Etapa de la obra</legend>
+          {etapas.map((e, i) => (
+            <label><input type="radio" name="etapa-obra" value={e.id} data-nombre={e.nombre} checked={i === 0} /><span>{e.nombre}</span></label>
+          ))}
+        </fieldset>
+        <EtapasObra />
+        {etapas.map((e) => {
+          const contacto = enlaceContacto(`Hola, vi su página y me interesa una asesoría. Mi obra está en esta etapa: ${e.nombre.toLowerCase()}.`);
+          return <a class="boton boton--principal" data-etapa={e.id} {...contacto.attrs}>Solicitar asesoría</a>;
+        })}
       </div>
+      <ul>
+        {servicios.map((s, i) => (
+          <li class:list={[...s.etapas, { central: i === 0 }]}>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            <div>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
 <style>
-  .reparto { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; }
-  .principal { background: var(--azul); color: #fff; border-radius: var(--radio); padding: clamp(1.75rem, 3.5vw, 2.75rem);
-    display: flex; flex-direction: column; align-items: flex-start; }
-  .principal h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); font-stretch: 112%; line-height: 1.12; }
-  .principal p { font-size: 1.125rem; margin: .5rem 0 2rem; }
-  .principal .boton { margin-top: auto; }
-  .otros { display: grid; }
-  .otros article { display: grid; grid-template-columns: 2fr 3fr; gap: .35rem 1.75rem; padding: 1.4rem 0; border-top: 1px solid var(--linea); }
-  .otros article:last-child { border-bottom: 1px solid var(--linea); }
-  .otros h3 { margin: 0; }
-  .otros p { margin: 0; color: var(--suave); }
-  @media (max-width: 960px) { .reparto { grid-template-columns: 1fr; gap: 2rem; } }
-  @media (max-width: 560px) { .otros article { grid-template-columns: 1fr; } }
+  .reparto { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .visor { position: sticky; top: 6rem; display: grid; gap: 1rem; }
+  .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  label span { display: grid; place-items: center; height: 100%; min-height: 48px; padding: .4rem .5rem; text-align: center; font-weight: 700; font-size: 1rem; line-height: 1.2;
+    border: 2px solid var(--azul); border-radius: var(--radio); color: var(--azul); transition: background-color .15s; }
+  label:hover span { background: var(--azul-claro); }
+  input:checked + span { background: var(--azul); color: #fff; }
+  input:focus-visible + span { outline: 3px solid var(--naranja); outline-offset: 3px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 24px 1fr; gap: 1rem; padding: 1.15rem 0; border-top: 1px solid var(--linea); }
+  li:first-child { border-top: 0; padding-top: 0; }
+  li svg { fill: none; stroke: var(--naranja-osc); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; margin-top: .1rem; transition: opacity .25s, transform .35s cubic-bezier(.16, 1, .3, 1); }
+  h3 { margin: 0 0 .25rem; transition: color .25s; }
+  .central h3 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); font-stretch: 112%; line-height: 1.15; }
+  li p { margin: 0; color: var(--suave); }
+  /* Estado según la etapa elegida */
+  .visor :global([data-etapa='antes']), .visor :global([data-etapa='durante']), .visor :global([data-etapa='cierre']) { visibility: hidden; }
+  .visor :global(g[data-etapa]) { clip-path: inset(100% 0 0 0); transition: clip-path .6s cubic-bezier(.16, 1, .3, 1), visibility 0s .6s; }
+  .visor a { grid-area: 3 / 1; }
+  .visor:has([value='antes']:checked) :global([data-etapa='antes']),
+  .visor:has([value='durante']:checked) :global([data-etapa='durante']),
+  .visor:has([value='cierre']:checked) :global([data-etapa='cierre']) { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
+  .reparto:has([value='antes']:checked) li:not(.antes) :is(h3, svg),
+  .reparto:has([value='durante']:checked) li:not(.durante) :is(h3, svg),
+  .reparto:has([value='cierre']:checked) li:not(.cierre) :is(h3, svg) { color: #667085; }
+  .reparto:has([value='antes']:checked) li:not(.antes) svg,
+  .reparto:has([value='durante']:checked) li:not(.durante) svg,
+  .reparto:has([value='cierre']:checked) li:not(.cierre) svg { opacity: 0; transform: scale(.5); }
+  @media (max-width: 960px) { .reparto { grid-template-columns: 1fr; gap: 2.5rem; } .visor { position: static; } }
+  @media (max-width: 480px) {
+    fieldset { grid-template-columns: 1fr 1.25fr 1fr; gap: .35rem; }
+    label span { font-size: .9rem; padding-inline: .2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { li svg, h3, .visor :global(g[data-etapa]) { transition: none; } }
 </style>
+<script>
+  // Lleva la etapa elegida al formulario de contacto.
+  const campo = document.querySelector<HTMLSelectElement>('#campo-etapa');
+  document.querySelectorAll<HTMLInputElement>('input[name="etapa-obra"]').forEach((radio) =>
+    radio.addEventListener('change', () => { if (campo) campo.value = radio.dataset.nombre ?? ''; }),
+  );
+</script>

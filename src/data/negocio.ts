@@ -6,8 +6,12 @@
 export const negocio = {
   nombre: 'Ing. Francisco Meza Armenta',
   titulo: 'Consultoría y asesoría en construcción',
-  // Frase corta que aparece en la portada.
+  // Frase para Google y para compartir la página.
   lema: 'Consultoría y asesoría en construcción con más de 25 años de experiencia en obra.',
+  // Párrafo de la portada.
+  experiencia:
+    'Más de 25 años en obras hospitalarias, industriales, comerciales y de infraestructura. ' +
+    'Desde Culiacán, para toda la República.',
   // Párrafo "Sobre mí". 2 a 4 oraciones.
   presentacion:
     'Ingeniero civil por la Universidad Autónoma de Sinaloa (2000) y maestro en Administración de la Construcción. ' +
@@ -15,9 +19,12 @@ export const negocio = {
     'comerciales y de infraestructura, coordinando equipos multidisciplinarios y representando a la empresa ante ' +
     'clientes, dependencias, supervisión externa y proveedores.',
   cedula: '[PENDIENTE: número de cédula profesional]',
-  registros: [
-    'Ingeniero Civil, Universidad Autónoma de Sinaloa (1995–2000)',
-    'Maestría en Administración de la Construcción, Instituto Tecnológico de la Construcción (2011–2012)',
+  // Del más reciente al más antiguo.
+  trayectoria: [
+    { periodo: '2017–2018', titulo: 'Asesor de planeación, programación y ruta crítica', lugar: 'Libramiento de Hermosillo' },
+    { periodo: '2013–2017', titulo: 'Superintendente de obra', lugar: 'Hospital de Alta Especialidad “Dr. Manuel Cárdenas”, ISSSTE' },
+    { periodo: '2011–2012', titulo: 'Maestría en Administración de la Construcción', lugar: 'Instituto Tecnológico de la Construcción' },
+    { periodo: '1995–2000', titulo: 'Ingeniería Civil', lugar: 'Universidad Autónoma de Sinaloa' },
     // [PENDIENTE: registro de Director Responsable de Obra / perito, colegio de ingenieros]
   ],
   ciudadBase: 'Culiacán',
@@ -32,40 +39,47 @@ export const negocio = {
     'Hola, vi su página y me interesa una asesoría para mi obra.',
 };
 
-// Franja de datos debajo de la portada.
-export const resumen = [
-  { dato: 'Más de 25 años', detalle: 'de experiencia en construcción' },
-  { dato: 'Cuatro tipos de obra', detalle: 'Hospitalaria, industrial, comercial e infraestructura' },
-  { dato: 'Todo México', detalle: `Desde ${negocio.ciudadBase}, ${negocio.estado}` },
-];
+// Etapas de una obra. Cada servicio indica en cuáles aplica.
+export const etapas = [
+  { id: 'antes', nombre: 'Antes de construir' },
+  { id: 'durante', nombre: 'En construcción' },
+  { id: 'cierre', nombre: 'Por terminar' },
+] as const;
+type Etapa = (typeof etapas)[number]['id'];
 
 // El primero es el servicio principal y se muestra destacado.
-export const servicios = [
+export const servicios: { titulo: string; texto: string; etapas: Etapa[] }[] = [
   {
     titulo: 'Consultoría y asesoría en construcción',
     texto:
       'Acompañamiento experto para decidir bien antes y durante la obra: viabilidad, presupuesto, ' +
       'contratación, procesos constructivos y solución de problemas en campo.',
+    etapas: ['antes', 'durante', 'cierre'],
   },
   {
     titulo: 'Planeación y ruta crítica',
     texto: 'Programas de obra, secuencia de actividades y control de tiempos.',
+    etapas: ['antes'],
   },
   {
     titulo: 'Control de costo, tiempo y calidad',
     texto: 'Seguimiento de presupuesto, avance y especificaciones para que la obra cumpla lo pactado.',
+    etapas: ['durante', 'cierre'],
   },
   {
     titulo: 'Dirección y supervisión de obra',
     texto: 'Coordinación de contratistas y equipos en campo, de la planeación a la entrega.',
+    etapas: ['durante', 'cierre'],
   },
   {
     titulo: 'Contacto con mano de obra',
     texto: 'Te pongo en contacto con contratistas y cuadrillas de confianza según lo que necesita tu obra.',
+    etapas: ['antes', 'durante'],
   },
   {
     titulo: 'Responsiva y trámites de obra',
     texto: 'Firma como responsable ante el municipio, bitácora, licencias y terminación de obra.',
+    etapas: ['antes', 'durante', 'cierre'],
   },
 ];
 
@@ -84,9 +98,9 @@ export const dato = (valor: string) => (valor.includes('[PENDIENTE') ? undefined
 export const tieneWhatsApp = !/^520*$/.test(negocio.whatsapp);
 
 // Botones de contacto: abren WhatsApp y, mientras no haya número, llevan a la sección de contacto.
-export const enlaceContacto = () => ({
+export const enlaceContacto = (mensaje?: string) => ({
   esWhatsApp: tieneWhatsApp,
   attrs: tieneWhatsApp
-    ? { href: whatsappUrl(), target: '_blank', rel: 'noopener' }
+    ? { href: whatsappUrl(mensaje), target: '_blank', rel: 'noopener' }
     : { href: '/#contacto' },
 });
