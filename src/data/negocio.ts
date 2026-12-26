@@ -19,6 +19,8 @@ export const negocio = {
     'comerciales y de infraestructura, coordinando equipos multidisciplinarios y representando a la empresa ante ' +
     'clientes, dependencias, supervisión externa y proveedores.',
   cedula: '[PENDIENTE: número de cédula profesional]',
+  // Para el aviso de privacidad. Usar domicilio de oficina o fiscal, nunca el particular.
+  domicilioAviso: '[PENDIENTE: domicilio de trabajo para el aviso de privacidad]',
   // Del más antiguo al más reciente.
   trayectoria: [
     { periodo: '1995–2000', titulo: 'Ingeniería Civil', lugar: 'Universidad Autónoma de Sinaloa' },
@@ -39,7 +41,7 @@ export const negocio = {
     'Hola, vi su página y me interesa una asesoría para mi obra.',
 };
 
-// Etapas de una obra. Cada servicio indica en cuáles aplica.
+// Etapas de una obra. Cada servicio indica en cuáles aplica; en las demás sale bajo “También ofrezco”.
 export const etapas = [
   { id: 'antes', nombre: 'Antes de construir' },
   { id: 'durante', nombre: 'En construcción' },
@@ -90,6 +92,9 @@ export const testimonios: { texto: string; autor: string; empresa?: string }[] =
 
 export const whatsappUrl = (mensaje = negocio.mensajeWhatsApp) =>
   `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+
+// Sin la llave de Web3Forms el formulario no entrega mensajes, así que no se muestra.
+export const llaveFormulario: string | undefined = import.meta.env.PUBLIC_WEB3FORMS_KEY || undefined;
 
 // Devuelve el dato, o undefined si sigue marcado como [PENDIENTE], para no mostrarlo en la página.
 export const dato = (valor: string) => (valor.includes('[PENDIENTE') ? undefined : valor);

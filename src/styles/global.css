@@ -24,7 +24,7 @@
 body { margin: 0; overflow-x: clip; }
 img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
-h1, h2, h3 { font-family: var(--titulos); font-weight: 400; margin: 0; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--titulos); font-weight: 400; margin: 0; text-wrap: balance; }
 h2 { font-size: clamp(2.3rem, 5vw, 4.25rem); line-height: 1.08; letter-spacing: -.01em; }
 h3 { font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.2; }
 p { margin: 0; text-wrap: pretty; }

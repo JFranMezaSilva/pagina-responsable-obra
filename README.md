@@ -21,6 +21,7 @@ npm run build    # genera la carpeta dist/
 
 Lo marcado como `[PENDIENTE]` no se muestra en la página; aparece solo en cuanto se llena.
 Mientras `whatsapp` sea el número de relleno, los botones llevan a la sección de contacto.
+El formulario solo se muestra si existe la variable `PUBLIC_WEB3FORMS_KEY` al construir la página.
 
 ### Agregar una obra con fotos
 

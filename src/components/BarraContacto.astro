@@ -1,0 +1,27 @@
+---
+import { enlaceContacto } from '../data/negocio';
+const contacto = enlaceContacto();
+---
+<div class="barra">
+  <a class="boton boton--claro" {...contacto.attrs}>{contacto.esWhatsApp ? 'Escribir por WhatsApp' : 'Solicitar asesoría'}</a>
+</div>
+<style>
+  .barra { display: none; }
+  @media (max-width: 900px) {
+    .barra { display: block; position: fixed; inset: auto 0 0; z-index: 20; background: var(--vino); padding: .6rem var(--margen) calc(.6rem + env(safe-area-inset-bottom));
+      transform: translateY(100%); visibility: hidden; transition: transform .35s var(--salida), visibility .35s; }
+    .barra.visible { transform: none; visibility: visible; }
+    .boton { width: 100%; min-height: 48px; }
+  }
+</style>
+<script>
+  // Aparece al pasar los botones de la portada y se quita al llegar a la sección de contacto.
+  const barra = document.querySelector('.barra')!;
+  const acciones = document.querySelector('.portada .acciones')!;
+  const contacto = document.querySelector('#contacto')!;
+  const actualizar = () => barra.classList.toggle('visible',
+    acciones.getBoundingClientRect().bottom < 0 && contacto.getBoundingClientRect().top > innerHeight * 0.75);
+  const vigia = new IntersectionObserver(actualizar, { rootMargin: '0px 0px -25% 0px' });
+  vigia.observe(acciones);
+  vigia.observe(contacto);
+</script>

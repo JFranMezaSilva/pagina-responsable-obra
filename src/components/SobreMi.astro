@@ -11,11 +11,12 @@ const cedula = dato(negocio.cedula);
         {cedula && <p class="cedula">Cédula profesional: {cedula}</p>}
       </div>
     </div>
+    <h3 class="subtitulo">Parte de mi trayectoria</h3>
     <ol>
       {negocio.trayectoria.map((t) => (
         <li>
           <span>{t.periodo}</span>
-          <h3>{t.titulo}</h3>
+          <h4>{t.titulo}</h4>
           <p>{t.lugar}</p>
         </li>
       ))}
@@ -27,11 +28,12 @@ const cedula = dato(negocio.cedula);
   .arriba { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(3rem, 7vw, 8rem); align-items: start; }
   .presentacion { font-size: 1.25rem; line-height: 1.65; max-width: 38rem; }
   .cedula { margin-top: 1.25rem; font-weight: 600; }
-  ol { list-style: none; margin: clamp(4rem, 8vw, 7rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; border-top: 1px solid var(--linea); }
+  .subtitulo { margin-top: clamp(3.5rem, 7vw, 6rem); }
+  ol { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; border-top: 1px solid var(--linea); }
   li { position: relative; padding-top: 1.75rem; }
   li::before { content: ''; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; background: var(--vino); }
   li span { font-weight: 600; color: var(--vino); font-variant-numeric: tabular-nums; }
-  li h3 { margin: .6rem 0 .5rem; font-size: 1.4rem; }
+  li h4 { margin: .6rem 0 .5rem; font-size: 1.4rem; line-height: 1.2; }
   li p { color: var(--suave); }
   @media (max-width: 900px) {
     .arriba { grid-template-columns: 1fr; }

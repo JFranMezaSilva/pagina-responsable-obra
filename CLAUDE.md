@@ -19,6 +19,7 @@ Página web del Ing. Francisco Meza Armenta (ingeniero civil, Culiacán, Sinaloa
 ## Pendientes
 - Cédula profesional y registro como responsable de obra.
 - WhatsApp y teléfono de trabajo.
+- Domicilio de trabajo para el aviso de privacidad (`domicilioAviso`) y revisión de su texto.
 - Ciudad y año del hospital ISSSTE, el centro de distribución y el rastro.
 - Fotos de obras (van en `src/assets/obras/` e importadas en `obras.ts`).
 - Testimonios (con permiso), dominio propio, Perfil de Empresa en Google.

@@ -5,45 +5,71 @@ import durante from '../assets/etapas/durante.jpg';
 import cierre from '../assets/etapas/cierre.jpg';
 import { servicios, etapas, enlaceContacto } from '../data/negocio';
 const imagenes = { antes, durante, cierre };
+const [principal, ...otros] = servicios;
+const grupos = etapas.map((e) => ({
+  ...e,
+  aplican: otros.filter((s) => s.etapas.includes(e.id)),
+  ademas: otros.filter((s) => !s.etapas.includes(e.id)),
+  contacto: enlaceContacto(`Hola, vi su página y me interesa una asesoría. Mi obra está en esta etapa: ${e.nombre.toLowerCase()}.`),
+}));
 ---
 <section id="servicios">
   <div class="ancho">
-    <h2>Un ingeniero de tu lado en cada etapa</h2>
-    <p class="intro">Asesoro a constructoras, desarrolladores, contratistas y particulares. Elige en qué etapa está tu obra.</p>
+    <div class="arriba">
+      <div>
+        <h2>Un ingeniero de tu lado en cada etapa</h2>
+        <p class="intro">Asesoro a constructoras, desarrolladores, contratistas y particulares.</p>
+      </div>
+      <div class="principal">
+        <h3>{principal.titulo}</h3>
+        <p>{principal.texto}</p>
+      </div>
+    </div>
 
     <fieldset>
-      <legend class="solo-lector">Etapa de la obra</legend>
-      {etapas.map((e, i) => (
-        <label><input type="radio" name="etapa-obra" value={e.id} data-nombre={e.nombre} checked={i === 0} /><span>{e.nombre}</span></label>
-      ))}
+      <legend>¿En qué etapa está tu obra?</legend>
+      <div class="opciones">
+        {etapas.map((e, i) => (
+          <label><input type="radio" name="etapa-obra" value={e.id} data-nombre={e.nombre} checked={i === 0} /><span>{e.nombre}</span></label>
+        ))}
+      </div>
     </fieldset>
 
     <div class="maqueta">
       {etapas.map((e) => <Image src={imagenes[e.id]} alt="" data-etapa={e.id} widths={[600, 1000, 1500, 1900]} sizes="(max-width: 900px) 100vw, 1100px" quality={82} loading="lazy" />)}
     </div>
 
-    <ul>
-      {servicios.map((s) => (
-        <li class:list={s.etapas}>
-          <h3>{s.titulo}</h3>
-          <p>{s.texto}</p>
-        </li>
+    <div class="paneles">
+      {grupos.map((g) => (
+        <div class="panel" data-etapa={g.id}>
+          <ul class="aplican">
+            {g.aplican.map((s) => <li><h3>{s.titulo}</h3><p>{s.texto}</p></li>)}
+          </ul>
+          {g.ademas.length > 0 && (
+            <div class="ademas">
+              <h3>También ofrezco</h3>
+              <ul>
+                {g.ademas.map((s) => <li><h4>{s.titulo}</h4><p>{s.texto}</p></li>)}
+              </ul>
+            </div>
+          )}
+          <a class="boton boton--vino" {...g.contacto.attrs}>Solicitar asesoría</a>
+        </div>
       ))}
-    </ul>
-    <div class="accion">
-      {etapas.map((e) => {
-        const contacto = enlaceContacto(`Hola, vi su página y me interesa una asesoría. Mi obra está en esta etapa: ${e.nombre.toLowerCase()}.`);
-        return <a class="boton boton--vino" data-etapa={e.id} {...contacto.attrs}>Solicitar asesoría</a>;
-      })}
     </div>
   </div>
 </section>
 <style>
   section { background: var(--piedra); padding-block: var(--aire); }
+  .arriba { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(3rem, 7vw, 8rem); align-items: start; }
   h2 { max-width: 14em; }
+  h3 { color: var(--vino); }
   .intro { margin-top: 1.5rem; }
-  .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  fieldset { border: 0; border-bottom: 1px solid #a99a92; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: flex; gap: clamp(1.25rem, 4vw, 3.5rem); }
+  .principal h3 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); line-height: 1.15; margin-bottom: 1rem; }
+  .principal p { font-size: 1.25rem; line-height: 1.6; max-width: 36rem; }
+  fieldset { border: 0; margin: clamp(3.5rem, 7vw, 6rem) 0 0; padding: 0; }
+  legend { padding: 0; margin-bottom: .75rem; font-size: 1.2rem; font-weight: 600; }
+  .opciones { border-bottom: 1px solid #a99a92; display: flex; gap: clamp(1.25rem, 4vw, 3.5rem); }
   label { position: relative; cursor: pointer; }
   input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   label span { display: flex; align-items: end; min-height: 48px; height: 100%; padding-bottom: .8rem; font-family: var(--titulos); font-size: clamp(1.15rem, 2.4vw, 1.9rem); line-height: 1.15; color: var(--suave);
@@ -54,26 +80,27 @@ const imagenes = { antes, durante, cierre };
   .maqueta { display: grid; justify-items: center; margin-block: 0 1rem; }
   .maqueta :global(img) { grid-area: 1 / 1; width: min(100%, 1100px); opacity: 0; transition: opacity .9s ease;
     mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent), linear-gradient(transparent, #000 12% 90%, transparent); mask-composite: intersect; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem clamp(2rem, 4vw, 4rem); }
-  li { transition: opacity .5s; }
-  h3 { color: var(--vino); margin-bottom: .6rem; transition: color .4s; }
-  li p { color: #4b3c3a; transition: color .4s; }
-  .accion { margin-top: 3.5rem; display: grid; justify-items: start; }
-  .accion a { grid-area: 1 / 1; visibility: hidden; }
+  /* Los tres paneles ocupan el mismo lugar, así la página no brinca al cambiar de etapa. */
+  .paneles { display: grid; }
+  .panel { grid-area: 1 / 1; visibility: hidden; display: flex; flex-direction: column; align-items: start; }
+  ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem clamp(2rem, 4vw, 4rem); }
+  .aplican h3 { margin-bottom: .6rem; }
+  li p { color: #4b3c3a; max-width: 28rem; }
+  .ademas { width: 100%; margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid #a99a92; display: grid; grid-template-columns: 1fr 3fr; gap: 1.5rem clamp(2rem, 4vw, 4rem); }
+  .ademas h3 { font-size: 1.3rem; color: var(--tinta); }
+  .ademas h4 { font-family: inherit; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+  .boton { margin-top: 3rem; }
   /* Estado según la etapa elegida */
   section:has([value='antes']:checked) :global(img[data-etapa='antes']),
   section:has([value='durante']:checked) :global(img[data-etapa='durante']),
   section:has([value='cierre']:checked) :global(img[data-etapa='cierre']) { opacity: 1; }
-  section:has([value='antes']:checked) a[data-etapa='antes'],
-  section:has([value='durante']:checked) a[data-etapa='durante'],
-  section:has([value='cierre']:checked) a[data-etapa='cierre'] { visibility: visible; }
-  section:has([value='antes']:checked) li:not(.antes) :is(h3, p),
-  section:has([value='durante']:checked) li:not(.durante) :is(h3, p),
-  section:has([value='cierre']:checked) li:not(.cierre) :is(h3, p) { color: #665753; }
-  @media (max-width: 900px) { ul { grid-template-columns: 1fr 1fr; } }
+  section:has([value='antes']:checked) .panel[data-etapa='antes'],
+  section:has([value='durante']:checked) .panel[data-etapa='durante'],
+  section:has([value='cierre']:checked) .panel[data-etapa='cierre'] { visibility: visible; }
+  @media (max-width: 900px) { .arriba, .ademas { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
     ul { grid-template-columns: 1fr; gap: 2rem; }
-    fieldset { justify-content: space-between; gap: .75rem; }
+    .opciones { justify-content: space-between; gap: .75rem; }
     label { width: min-content; }
     .maqueta { margin-inline: calc(-1 * var(--margen)); }
   }
