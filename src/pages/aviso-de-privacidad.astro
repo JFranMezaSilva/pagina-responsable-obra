@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import { negocio, dato } from '../data/negocio';
+const domicilio = dato(negocio.domicilioAviso);
+const correo = `mailto:${negocio.correo}`;
+---
+<Base titulo={`Aviso de privacidad | ${negocio.nombre}`} descripcion={`Cómo usa ${negocio.nombre} los datos que recibe por esta página.`}>
+  <Encabezado />
+  <main class="ancho">
+    <h1>Aviso de privacidad</h1>
+    <h2>Quién es responsable de tus datos</h2>
+    <p>{negocio.nombre}, en {negocio.ciudadBase}, {negocio.estado}, México.{domicilio && ` Domicilio: ${domicilio}.`} Correo: <a href={correo}>{negocio.correo}</a>.</p>
+    <h2>Qué datos recibo</h2>
+    <p>Los que tú me das al escribirme: nombre, empresa, teléfono, correo y lo que cuentes sobre tu obra. No pido datos sensibles; por favor no los incluyas en tu mensaje.</p>
+    <h2>Para qué los uso</h2>
+    <p>Para responderte, entender qué necesita tu obra y preparar la asesoría que solicites. No los uso para enviarte publicidad.</p>
+    <h2>Cómo me llegan</h2>
+    <p>Los mensajes del formulario se envían por medio de Web3Forms, un servicio que los entrega en mi correo.</p>
+    <h2>Tus derechos</h2>
+    <p>Puedes pedirme acceso a tus datos, corregirlos, cancelarlos u oponerte a que los use, así como limitar su uso o retirar tu consentimiento. Escríbeme a <a href={correo}>{negocio.correo}</a> con tu nombre y lo que solicitas.</p>
+    <h2>Cambios a este aviso</h2>
+    <p>Si este aviso cambia, publicaré la nueva versión en esta misma página.</p>
+  </main>
+  <Pie />
+</Base>
+<style>
+  main { padding-block: 3.5rem var(--aire); }
+  h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.1; }
+  h2 { font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.2; letter-spacing: 0; margin: 2.5rem 0 .6rem; }
+  p { max-width: 38rem; }
+</style>
